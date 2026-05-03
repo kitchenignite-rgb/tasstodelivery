@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
+<meta name="theme-color" content="#04080F"/>
+<meta name="description" content="Tassто Delivery - Premium food brands delivered across Klang Valley. Muslim-friendly kitchen."/>
+<meta property="og:title" content="Tassто Delivery"/>
+<meta property="og:description" content="9 premium food brands. Order direct. Klang Valley."/>
+<title>Tassто Delivery</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100vh;background:#04080F;color:#fff;font-family:'DM Sans',sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;outline:none;font-family:'DM Sans',sans-serif}
+button:active{transform:scale(.95)}
+img{display:block}
+
+/* BACKGROUND */
+.bg-dots{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(rgba(26,86,219,.18) 1px,transparent 1px);background-size:28px 28px}
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(99,102,241,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,.06) 1px,transparent 1px);background-size:54px 54px}
+.bg-orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb1{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(26,86,219,.16) 0%,transparent 70%);top:-200px;left:-200px;animation:orb1 22s ease-in-out infinite alternate}
+.orb2{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,.12) 0%,transparent 70%);bottom:-100px;right:-100px;animation:orb2 18s ease-in-out infinite alternate}
+.orb3{position:absolute;width:350px;height:350px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.09) 0%,transparent 70%);top:40%;left:55%;animation:orb3 14s ease-in-out infinite alternate}
+@keyframes orb1{0%{transform:translate(0,0) scale(1)}100%{transform:translate(120px,90px) scale(1.35)}}
+@keyframes orb2{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-90px,-70px) scale(1.25)}}
+@keyframes orb3{0%{transform:translate(0,0)}100%{transform:translate(-70px,50px)}}
+
+/* PARTICLES */
+.particle{position:fixed;pointer-events:none;z-index:0;user-select:none;animation:floatUp linear infinite;opacity:0}
+@keyframes floatUp{0%{transform:translateY(105vh) rotate(0deg);opacity:0}8%{opacity:.22}88%{opacity:.12}100%{transform:translateY(-8vh) rotate(380deg);opacity:0}}
+
+/* NAVBAR */
+#nav{position:fixed;top:0;left:0;right:0;z-index:500;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:rgba(4,8,15,.92);backdrop-filter:blur(22px);border-bottom:1px solid rgba(99,102,241,.18);box-shadow:0 2px 40px rgba(0,0,0,.6)}
+.nl{display:flex;align-items:center;gap:10px;cursor:pointer}
+.ni{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#1A56DB,#6366F1);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:#fff;font-family:'Playfair Display',serif;box-shadow:0 0 24px rgba(99,102,241,.55),0 4px 12px rgba(0,0,0,.4)}
+.nt{font-family:'Playfair Display',serif;font-weight:900;font-size:17px;letter-spacing:-.4px}
+.nt span{color:#60A5FA}
+.ns{font-size:8px;color:#4D8EFF;letter-spacing:2.5px;text-transform:uppercase;margin-top:1px;display:block}
+.nr{display:flex;gap:8px;align-items:center}
+#back-btn{display:none;background:rgba(255,255,255,.06);color:#9CA3AF;font-size:13px;padding:7px 13px;border-radius:9px;font-weight:600;border:1px solid rgba(255,255,255,.08);transition:all .2s}
+#cart-btn{background:#0d1117;color:#fff;font-size:13px;padding:8px 16px;border-radius:24px;font-weight:700;display:flex;align-items:center;gap:7px;border:1px solid #1a2540;transition:all .2s}
+#cart-btn.active{background:linear-gradient(135deg,#1A56DB,#6366F1);border-color:transparent;box-shadow:0 0 24px rgba(99,102,241,.45)}
+.cb{background:rgba(255,255,255,.22);border-radius:10px;padding:1px 8px;font-size:11px;font-weight:700}
+
+/* APP */
+#app{padding-top:58px;position:relative;z-index:1;min-height:100vh}
+.view{display:none}.view.active{display:block}
+
+/* HERO */
+.hero{padding:50px 20px 32px;text-align:center;position:relative;overflow:hidden;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 90% 120% at 50% -10%,rgba(26,86,219,.18) 0%,transparent 65%);pointer-events:none}
+.hero-ring{position:absolute;border-radius:50%;border:1px solid rgba(99,102,241,.12);top:50%;left:50%;transform:translate(-50%,-50%)}
+.hr1{width:420px;height:420px;animation:hspin 35s linear infinite}
+.hr2{width:310px;height:310px;animation:hspin 22s linear infinite reverse;border-color:rgba(139,92,246,.1)}
+.hr3{width:220px;height:220px;animation:hspin 15s linear infinite;border-color:rgba(26,86,219,.08)}
+@keyframes hspin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hero-dish{position:absolute;right:-20px;top:50%;transform:translateY(-50%);font-size:180px;opacity:.06;animation:dishFloat 7s ease-in-out infinite;user-select:none}
+@keyframes dishFloat{0%,100%{transform:translateY(-50%) scale(1)}50%{transform:translateY(-53%) scale(1.04)}}
+.hbadge{display:inline-flex;align-items:center;gap:9px;background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.35);border-radius:30px;padding:7px 20px;margin-bottom:22px;backdrop-filter:blur(12px);position:relative}
+.hdot{width:7px;height:7px;border-radius:50%;background:#60A5FA;animation:pulse 2s infinite;box-shadow:0 0 10px #60A5FA}
+.hbadge span{font-size:11px;letter-spacing:2.5px;color:#93C5FD;text-transform:uppercase;font-weight:700}
+.hero h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(34px,8vw,66px);line-height:1.04;margin-bottom:16px;position:relative}
+.hero h1 em{background:linear-gradient(135deg,#60A5FA,#A78BFA,#60A5FA);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-style:italic;animation:shtext 4s ease infinite}
+@keyframes shtext{0%{background-position:0%}50%{background-position:100%}100%{background-position:0%}}
+.hero p{color:#4B5563;font-size:14px;max-width:320px;margin:0 auto 26px;line-height:1.8;position:relative}
+.hstats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
+.hstat{text-align:center;padding:11px 18px;background:rgba(26,86,219,.1);border:1px solid rgba(99,102,241,.22);border-radius:16px;backdrop-filter:blur(10px);transition:all .3s}
+.hstat:hover{background:rgba(26,86,219,.18);transform:translateY(-2px)}
+.hstat strong{display:block;font-size:20px;font-weight:900;color:#60A5FA;font-family:'Playfair Display',serif}
+.hstat span{font-size:9px;color:#374151;text-transform:uppercase;letter-spacing:1.5px;font-weight:600}
+
+/* SECTIONS */
+.sec{max-width:700px;margin:14px auto 0;padding:0 18px}
+
+/* Cards */
+.muslim-card{background:linear-gradient(135deg,rgba(16,80,30,.55),rgba(16,80,30,.28));border:1px solid rgba(34,197,94,.3);border-radius:18px;padding:15px 18px;display:flex;align-items:center;gap:13px}
+.muslim-card h4{font-size:13px;font-weight:700;color:#4ade80;margin-bottom:3px}
+.muslim-card p{font-size:11px;color:#6EE7B7;line-height:1.6}
+
+.promo-card{background:linear-gradient(135deg,#1E3A8A,#2563EB,#4F46E5);border-radius:18px;padding:18px 20px;display:flex;align-items:center;gap:15px;position:relative;overflow:hidden;box-shadow:0 8px 36px rgba(26,86,219,.45),0 0 60px rgba(99,102,241,.15)}
+.promo-card::before{content:'';position:absolute;width:200px;height:200px;background:rgba(255,255,255,.06);border-radius:50%;top:-60px;right:-30px}
+.promo-card::after{content:'';position:absolute;width:150px;height:150px;background:rgba(255,255,255,.04);border-radius:50%;bottom:-40px;left:30%}
+.promo-icon{font-size:30px;position:relative;z-index:1}
+.promo-text{position:relative;z-index:1}
+.promo-text h4{font-size:16px;font-weight:700;color:#fff;margin-bottom:4px}
+.promo-text p{font-size:12px;color:rgba(255,255,255,.65)}
+
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.si{background:linear-gradient(135deg,rgba(26,86,219,.14),rgba(99,102,241,.07));border:1px solid rgba(99,102,241,.22);border-radius:14px;padding:12px 6px;text-align:center;backdrop-filter:blur(10px);transition:all .3s}
+.si:hover{background:rgba(26,86,219,.22);transform:translateY(-2px)}
+.si-icon{font-size:20px;margin-bottom:5px}
+.si span{font-size:9px;color:#374151;font-weight:700;display:block;line-height:1.4}
+
+.grab-card{background:linear-gradient(135deg,rgba(0,177,79,.09),rgba(0,177,79,.04));border:1px solid rgba(0,177,79,.28);border-radius:18px;padding:18px}
+.grab-label{font-size:10px;letter-spacing:2px;color:#00B14F;text-transform:uppercase;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.grab-card p{font-size:12px;color:#374151;line-height:1.75;margin-bottom:12px}
+.gchips{display:flex;gap:7px;flex-wrap:wrap}
+.gc{background:rgba(0,177,79,.1);border:1px solid rgba(0,177,79,.28);border-radius:20px;padding:5px 12px;font-size:10px;color:#4ade80;font-weight:700}
+
+.testi-label{font-size:10px;letter-spacing:2px;color:#4D8EFF;text-transform:uppercase;font-weight:700;margin-bottom:13px}
+.tscroll{display:flex;gap:11px;overflow-x:auto;padding-bottom:8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tscroll::-webkit-scrollbar{height:0}
+.tc{flex-shrink:0;width:198px;background:linear-gradient(135deg,rgba(26,86,219,.1),rgba(99,102,241,.06));border:1px solid rgba(99,102,241,.22);border-radius:18px;padding:15px;backdrop-filter:blur(10px)}
+.tc-stars{color:#F59E0B;font-size:14px;margin-bottom:7px}
+.tc-text{font-size:11px;color:#4B5563;line-height:1.65;margin-bottom:11px}
+.tc-name{font-size:12px;color:#60A5FA;font-weight:700}
+.tc-brand{font-size:10px;color:#1F2937;margin-top:2px}
+
+.trans-card{background:rgba(99,102,241,.06);border:1px solid rgba(99,102,241,.2);border-radius:18px;padding:16px 18px;display:flex;gap:13px;align-items:flex-start}
+.trans-card h4{font-size:12px;font-weight:700;color:#818CF8;margin-bottom:6px}
+.trans-card p{font-size:11px;color:#374151;line-height:1.8}
+.trans-card strong{color:#93C5FD}
+
+/* SEARCH */
+.sbox{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.04);border:1px solid rgba(99,102,241,.2);border-radius:16px;padding:12px 16px;backdrop-filter:blur(12px);transition:border-color .2s}
+.sbox:focus-within{border-color:rgba(99,102,241,.5);box-shadow:0 0 0 3px rgba(99,102,241,.08)}
+.sbox input{background:transparent;border:none;color:#fff;font-size:14px;flex:1;outline:none}
+.sbox input::placeholder{color:#1F2937}
+.sclear{background:transparent;color:#374151;font-size:16px;line-height:1}
+
+/* BRAND GRID */
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px;padding:8px 0 90px}
+.bcard{border-radius:22px;padding:20px 16px;position:relative;overflow:hidden;cursor:pointer;transition:transform .32s cubic-bezier(.22,1,.36,1),box-shadow .32s ease;border-width:1px;border-style:solid}
+.bcard:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.bcard:active{transform:scale(.96)}
+.bcard-glow{position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .3s;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(255,255,255,.07) 0%,transparent 70%)}
+.bcard:hover .bcard-glow{opacity:1}
+.blog{height:56px;width:56px;object-fit:contain;border-radius:12px;margin-bottom:13px;position:relative;z-index:1;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.bemoji{font-size:34px;margin-bottom:13px;display:block;position:relative;z-index:1}
+.bcat{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;margin-bottom:5px;position:relative;z-index:1}
+.bname{font-family:'Playfair Display',serif;font-weight:700;font-size:17px;margin-bottom:6px;line-height:1.2;color:#F0F0F0;position:relative;z-index:1}
+.btag{color:#374151;font-size:11px;margin-bottom:15px;line-height:1.55;position:relative;z-index:1}
+.bfoot{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.bstars{display:flex;align-items:center;gap:3px}
+.bstar{color:#F59E0B;font-size:11px}
+.bval{font-size:11px;color:#6B7280;font-weight:600}
+.bcnt{font-size:10px;color:#374151}
+.border-btn{color:#fff;padding:6px 13px;border-radius:20px;font-size:11px;font-weight:700}
+
+/* BRAND PAGE */
+.bh{padding:34px 20px 0;position:relative;overflow:hidden;border-bottom-width:1px;border-bottom-style:solid}
+.bh::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 100% 120% at 50% -20%,rgba(99,102,241,.12) 0%,transparent 60%)}
+.bh-in{max-width:700px;margin:0 auto;position:relative;z-index:1}
+.bhl{height:70px;width:70px;object-fit:contain;border-radius:15px;margin-bottom:14px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.bhe{font-size:46px;margin-bottom:14px;display:block}
+.bhcat{font-size:9px;letter-spacing:3px;text-transform:uppercase;font-weight:700;margin-bottom:8px;display:block}
+.bhname{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(26px,5vw,46px);margin-bottom:8px;line-height:1.1}
+.bhtag{color:#4B5563;font-size:13px;margin-bottom:13px}
+.bh-badges{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
+.bhr{display:flex;align-items:center;gap:4px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.28);border-radius:22px;padding:5px 12px}
+.bhr span{color:#F59E0B;font-size:12px;font-weight:700}
+.bhr small{color:#6B7280;font-size:11px}
+.bhg{background:rgba(0,177,79,.12);border:1px solid rgba(0,177,79,.28);border-radius:22px;padding:5px 12px;font-size:11px;color:#00B14F;font-weight:700}
+.babout{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:16px 18px;margin-bottom:18px}
+.ba-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:9px}
+.ba-text{color:#6B7280;font-size:13px;line-height:1.8;margin-bottom:11px}
+.ba-chips{display:flex;gap:7px;flex-wrap:wrap}
+.bac{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.22);border-radius:20px;padding:4px 11px;font-size:10px;color:#4ade80;font-weight:600}
+.ctabs{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ctabs::-webkit-scrollbar{height:0}
+.ctab{border-radius:14px 14px 0 0;padding:9px 17px;font-size:12px;font-weight:700;white-space:nowrap;flex-shrink:0;cursor:pointer;border:1px solid transparent;border-bottom:none;background:transparent;color:#374151;transition:all .2s}
+
+/* MENU */
+.mlist{max-width:700px;margin:0 auto;padding:14px 20px 130px}
+.mitem{background:linear-gradient(135deg,#0a0d14,#0d1117);border-radius:18px;overflow:hidden;display:flex;border:1px solid #141b26;margin-bottom:11px;transition:border-color .25s,box-shadow .25s}
+.mitem.hq{border-color:rgba(26,86,219,.45);box-shadow:0 0 24px rgba(26,86,219,.12)}
+.mi-img{width:96px;height:96px;flex-shrink:0;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative}
+.mi-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mi-emoji{font-size:36px;z-index:0}
+.mi-body{flex:1;padding:13px 14px}
+.mi-nr{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:3px}
+.mi-name{font-family:'Playfair Display',serif;font-weight:700;font-size:14px;color:#F0F0F0;line-height:1.3}
+.ptag{background:linear-gradient(135deg,#F59E0B,#D97706);color:#fff;font-size:9px;font-weight:700;padding:2px 8px;border-radius:10px;letter-spacing:.5px}
+.mi-pr{display:flex;align-items:center;justify-content:space-between;margin-top:9px}
+.mi-price{font-weight:700;font-size:14px}
+.qrow{display:flex;align-items:center;gap:8px}
+.qbtn{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;transition:opacity .15s;flex-shrink:0}
+.qval{font-weight:700;font-size:15px;min-width:16px;text-align:center}
+.addbtn{color:#fff;padding:7px 16px;border-radius:22px;font-size:12px;font-weight:700}
+
+/* STICKY CART */
+#sc{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:400;display:none}
+#sc.show{display:block}
+.scbtn{background:linear-gradient(135deg,#1A56DB,#6366F1);color:#fff;padding:15px 32px;border-radius:32px;font-size:14px;font-weight:700;box-shadow:0 8px 36px rgba(26,86,219,.6),0 0 80px rgba(99,102,241,.2);display:flex;align-items:center;gap:10px;white-space:nowrap;border:none;cursor:pointer;animation:scpulse 3s ease-in-out infinite}
+@keyframes scpulse{0%,100%{box-shadow:0 8px 36px rgba(26,86,219,.6),0 0 80px rgba(99,102,241,.2)}50%{box-shadow:0 8px 50px rgba(26,86,219,.8),0 0 100px rgba(99,102,241,.3)}}
+.scb{background:rgba(255,255,255,.25);border-radius:10px;padding:1px 8px;font-size:12px;font-weight:700}
+
+/* CART */
+.cwrap{max-width:600px;margin:0 auto;padding:34px 20px 130px}
+.cwrap h2{font-family:'Playfair Display',serif;font-weight:900;font-size:30px;margin-bottom:7px}
+.cempty{text-align:center;padding:60px 0}
+.cbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:11px}
+.citem{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #0a0d14}
+.cin{font-size:14px;font-weight:600;color:#E5E7EB;margin-bottom:2px}
+.cip{font-size:12px;color:#374151}
+.csummary{background:linear-gradient(135deg,rgba(26,86,219,.09),rgba(99,102,241,.05));border:1px solid rgba(99,102,241,.22);border-radius:20px;padding:22px;margin-top:12px;backdrop-filter:blur(12px)}
+.sr{display:flex;justify-content:space-between;font-size:13px;margin-bottom:9px;color:#4B5563}
+.sr.disc{color:#4ade80;font-weight:700}
+.sr.free{color:#4ade80;font-weight:700}
+.sr.hint{font-size:11px;color:#1A56DB}
+.sdiv{height:1px;background:rgba(99,102,241,.15);margin:14px 0}
+.stotal{display:flex;justify-content:space-between;font-family:'Playfair Display',serif;font-weight:700;font-size:22px;margin-bottom:22px}
+.stotal span:last-child{color:#60A5FA}
+.minw{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);border-radius:13px;padding:12px 15px;margin-bottom:13px;font-size:12px;color:#F87171}
+.cobtn{width:100%;background:linear-gradient(135deg,#1A56DB,#6366F1);color:#fff;padding:16px;border-radius:16px;font-size:15px;font-weight:700;box-shadow:0 6px 28px rgba(26,86,219,.5);cursor:pointer;border:none;transition:opacity .2s}
+.cobtn:disabled{background:#0d1117;color:#1F2937;box-shadow:none;cursor:not-allowed}
+
+/* CHECKOUT */
+.chwrap{max-width:540px;margin:0 auto;padding:34px 20px 90px}
+.chwrap h2{font-family:'Playfair Display',serif;font-weight:900;font-size:26px;margin-bottom:7px}
+.steps{display:flex;align-items:center;margin-bottom:32px}
+.sdot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0;transition:all .3s}
+.slbl{font-size:9px;font-weight:700;letter-spacing:.5px;margin-top:4px;text-align:center;transition:color .3s}
+.sline{flex:1;height:1px;margin:0 7px 20px;transition:background .3s}
+.lbl{font-size:10px;letter-spacing:1.5px;color:#374151;text-transform:uppercase;font-weight:700;display:block;margin-bottom:7px}
+.inp{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(99,102,241,.2);border-radius:13px;padding:13px 15px;color:#fff;font-size:14px;margin-bottom:13px;font-family:'DM Sans',sans-serif;outline:none;-webkit-appearance:none;transition:border-color .2s,box-shadow .2s}
+.inp:focus{border-color:#6366F1;box-shadow:0 0 0 3px rgba(99,102,241,.13)}
+textarea.inp{height:86px;resize:none}
+.wan{font-size:11px;color:#4D8EFF;margin-bottom:13px;display:flex;align-items:center;gap:6px}
+.infobox{background:rgba(16,80,30,.28);border:1px solid rgba(34,197,94,.2);border-radius:14px;padding:14px 16px;margin-bottom:22px;display:flex;gap:11px;align-items:flex-start;font-size:12px;color:#4B7A55;line-height:1.65}
+.payopts{display:flex;gap:9px;margin-bottom:20px}
+.popt{flex:1;padding:12px 6px;border-radius:14px;border:1px solid #141b26;background:#0a0d14;color:#4B5563;font-size:12px;font-weight:700;cursor:pointer;text-align:center;transition:all .2s}
+.popt.active{background:rgba(26,86,219,.2);border-color:#1A56DB;color:#93C5FD}
+.logopts{display:flex;gap:11px;margin-bottom:22px}
+.lopt{flex:1;padding:15px 12px;border-radius:16px;border:1.5px solid #141b26;background:#0a0d14;color:#fff;text-align:left;cursor:pointer;transition:all .2s}
+.lopt.active{background:rgba(16,80,30,.28);border-color:#27AE60}
+.lopt h4{font-size:13px;font-weight:700;margin-bottom:3px}
+.lopt p{font-size:11px;color:#374151}
+.lopt .sel{font-size:10px;color:#27AE60;margin-top:5px;font-weight:700}
+.secbs{display:flex;justify-content:center;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.secb{font-size:11px;color:#374151}
+.placebtn{width:100%;background:linear-gradient(135deg,#1A56DB,#6366F1);color:#fff;padding:16px;border-radius:16px;font-size:15px;font-weight:700;box-shadow:0 6px 28px rgba(26,86,219,.5);cursor:pointer;border:none;transition:all .2s}
+.placebtn:hover{box-shadow:0 8px 40px rgba(26,86,219,.7)}
+.osum{background:rgba(26,86,219,.08);border:1px solid rgba(99,102,241,.18);border-radius:16px;padding:17px;margin-bottom:20px}
+
+/* PROCESSING */
+.plog{background:#03060c;border:1px solid #0a1020;border-radius:18px;padding:22px;font-family:'Courier New',monospace}
+.pl{font-size:13px;margin-bottom:11px;display:flex;align-items:center;gap:9px;transition:color .5s}
+.pl.done{color:#1F2937}
+.pl.active{color:#E5E7EB}
+.spin{width:15px;height:15px;border:2px solid #141b26;border-top-color:#6366F1;border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* TRACKING */
+.trwrap{max-width:540px;margin:0 auto;padding:42px 20px 90px}
+.trsuc{text-align:center;margin-bottom:34px}
+.trcirc{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#22C55E,#16A34A);display:flex;align-items:center;justify-content:center;font-size:38px;margin:0 auto 20px;box-shadow:0 0 50px rgba(34,197,94,.55),0 10px 35px rgba(0,0,0,.35);animation:circpop .6s cubic-bezier(.22,1,.36,1)}
+@keyframes circpop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+.trcard{border-radius:18px;padding:20px;margin-bottom:13px;border:1px solid}
+.trlbl{font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-bottom:11px;display:block}
+.trcard h4{font-weight:700;font-size:15px;color:#E5E7EB;margin-bottom:4px}
+.trcard p{color:#374151;font-size:12px}
+.trcard small{font-size:11px;display:block;margin-top:6px}
+.pbox{background:#03060c;border:1px solid #0a1020;border-radius:18px;padding:22px;margin-bottom:18px}
+.ps{display:flex;gap:13px;align-items:flex-start}
+.pdw{display:flex;flex-direction:column;align-items:center}
+.pd{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;border:2px solid;transition:all .5s}
+.pln{width:1px;height:24px;margin:3px 0;transition:background .5s}
+.psc{padding-top:2px;padding-bottom:20px}
+.psc h5{font-size:13px;font-weight:600;transition:color .5s}
+.ipr{font-size:10px;color:#6366F1;margin-top:2px;animation:pulse 2s infinite}
+.wafeed{background:#020a05;border:1px solid #0a2010;border-radius:18px;padding:20px;margin-bottom:22px}
+.walbl{font-size:9px;letter-spacing:2px;color:#22C55E;text-transform:uppercase;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:7px}
+.wamsg{display:flex;gap:11px;margin-bottom:12px;align-items:flex-start;animation:fadeUp .4s ease}
+.waav{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#22C55E,#16A34A);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;color:#fff;font-weight:700;box-shadow:0 0 14px rgba(34,197,94,.35)}
+.wabub{background:#0a2010;border:1px solid #0d3018;border-radius:0 14px 14px 14px;padding:10px 14px;flex:1}
+.wabn{font-size:11px;color:#22C55E;font-weight:700;margin-bottom:3px}
+.wabt{font-size:12px;color:#9CA3AF;line-height:1.55}
+.wamore{font-size:11px;color:#0d2010;font-style:italic;margin-top:7px}
+.backbtn{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(99,102,241,.15);color:#6B7280;padding:15px;border-radius:16px;font-size:14px;font-weight:600;cursor:pointer}
+
+/* FOOTER */
+.footer{background:linear-gradient(180deg,#04080F,#060d1a);border-top:1px solid rgba(26,86,219,.15);padding:40px 20px 32px;position:relative}
+.footer::before{content:'';position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(99,102,241,.5),transparent)}
+.fin{max-width:700px;margin:0 auto}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-bottom:22px}
+.fcol-lbl{font-size:10px;letter-spacing:2px;color:#1A56DB;text-transform:uppercase;font-weight:700;margin-bottom:11px}
+.fcol p{font-size:12px;color:#1F2937;line-height:1.9}
+.fcol a{color:#22C55E}
+.fcol a.ig{color:#E1306C}
+.pchips{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.pca{background:rgba(26,86,219,.15);border:1px solid #1A56DB;border-radius:22px;padding:5px 13px;font-size:10px;color:#93C5FD;font-weight:700}
+.pcs{background:rgba(255,255,255,.03);border:1px solid #0a1020;border-radius:22px;padding:5px 13px;font-size:10px;color:#1F2937;font-weight:700}
+.fchips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+.fc{background:rgba(99,102,241,.06);border:1px solid rgba(99,102,241,.15);border-radius:22px;padding:5px 13px;font-size:10px;color:#1F2937;font-weight:700}
+.fcopy{font-size:11px;color:#0d1628;text-align:center;border-top:1px solid #0a1020;padding-top:18px}
+
+/* WA FAB */
+#wafab{position:fixed;bottom:28px;right:22px;z-index:999;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#22C55E,#16A34A);display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 0 36px rgba(34,197,94,.55),0 8px 24px rgba(0,0,0,.35);animation:fabp 3s ease-in-out infinite}
+@keyframes fabp{0%,100%{box-shadow:0 0 36px rgba(34,197,94,.55),0 8px 24px rgba(0,0,0,.35)}50%{box-shadow:0 0 60px rgba(34,197,94,.75),0 10px 30px rgba(0,0,0,.4)}}
+
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:480px){.bgrid{grid-template-columns:1fr 1fr}.fgrid{grid-template-columns:1fr}.strip{grid-template-columns:repeat(2,1fr)}.hstats{gap:9px}.hstat{padding:9px 14px}}
+</style>
+</head>
+<body>
+
+<div class="bg-dots"></div>
+<div class="bg-grid"></div>
+<div class="bg-orbs"><div class="orb1"></div><div class="orb2"></div><div class="orb3"></div></div>
+<div id="pc"></div>
+
+<nav id="nav">
+  <div class="nl" onclick="showHome()">
+    <div class="ni">T</div>
+    <div><div class="nt">Tassто <span>Delivery</span></div><div class="ns">Delivering Greatness</div></div>
+  </div>
+  <div class="nr">
+    <button id="back-btn" onclick="goBack()">&#8592; Back</button>
+    <button id="cart-btn" onclick="showCart()">&#128722; Cart</button>
+  </div>
+</nav>
+
+<div id="app">
+
+<div id="v-home" class="view active">
+  <div class="hero">
+    <div class="hero-ring hr1"></div><div class="hero-ring hr2"></div><div class="hero-ring hr3"></div>
+    <div class="hero-dish">&#127869;</div>
+    <div class="hbadge"><div class="hdot"></div><span>Tassто Delivery &middot; Klang Valley &middot; Order Direct</span></div>
+    <h1>Where Great Food<br><em>Finds You.</em></h1>
+    <p>Premium brands, smart kitchen routing, delivered direct to your door.</p>
+    <div class="hstats">
+      <div class="hstat"><strong>9</strong><span>Brands</span></div>
+      <div class="hstat"><strong>4.7&#9733;</strong><span>Rating</span></div>
+      <div class="hstat"><strong>50k+</strong><span>Orders</span></div>
+      <div class="hstat"><strong>4+ Yrs</strong><span>On Grab</span></div>
+    </div>
+  </div>
+
+  <div class="sec"><div class="muslim-card"><span style="font-size:24px">&#9752;&#65039;</span><div><h4>Muslim-Friendly Kitchen</h4><p>All ingredients from Halal-certified suppliers &middot; Pork-free kitchen &middot; No non-Halal items served</p></div></div></div>
+  <div class="sec" id="promo-sec"><div class="promo-card"><span class="promo-icon">&#127873;</span><div class="promo-text"><h4>20% OFF Your First Order!</h4><p>Auto-applied at checkout &middot; New customers only &middot; 3km free delivery all month</p></div></div></div>
+  <div class="sec"><div class="strip">
+    <div class="si"><div class="si-icon">&#128205;</div><span>Klang Valley</span></div>
+    <div class="si"><div class="si-icon">&#127881;</div><span>3km Free Delivery</span></div>
+    <div class="si"><div class="si-icon">&#128640;</div><span>Free above RM100</span></div>
+    <div class="si"><div class="si-icon">&#8987;</div><span>30-45 mins</span></div>
+  </div></div>
+  <div class="sec"><div class="sbox"><span>&#128269;</span><input id="sinp" type="text" placeholder="Search brands or cuisine..." oninput="filterBrands(this.value)"/><button class="sclear" onclick="clearSearch()" id="sclear" style="display:none">&#10005;</button></div></div>
+  <div class="sec"><div class="grab-card"><div class="grab-label"><span>&#9989;</span> As Seen on GrabFood - Trusted Brands</div><p>All our brands have been serving thousands of happy customers on GrabFood for over 4 years. Now direct to you - better value, faster service.</p><div class="gchips"><span class="gc">&#11088; 4.7+ Rating</span><span class="gc">&#129489;&#8205;&#127859; 10 Kitchens</span><span class="gc">&#128230; 50k+ Orders</span><span class="gc">&#127942; 4+ Years on Grab</span></div></div></div>
+  <div class="sec">
+    <div class="testi-label">&#128172; What Our Grab Customers Say</div>
+    <div class="tscroll">
+      <div class="tc"><div class="tc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="tc-text">"Best carbonara delivered. Order every week - never disappoints!"</p><div class="tc-name">Amirah R.</div><div class="tc-brand">Pasta Mafia &middot; via Grab</div></div>
+      <div class="tc"><div class="tc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="tc-text">"Smash patty is insane. Crispy edges, super juicy. Best burger ever!"</p><div class="tc-name">Haziq M.</div><div class="tc-brand">Chuck Smash &middot; via Grab</div></div>
+      <div class="tc"><div class="tc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="tc-text">"Stays crispy even after delivery. Whole family is absolutely hooked!"</p><div class="tc-name">Siti N.</div><div class="tc-brand">ChikRepublik &middot; via Grab</div></div>
+      <div class="tc"><div class="tc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="tc-text">"Healthy food that actually tastes amazing. Order 3x a week!"</p><div class="tc-name">Daniel T.</div><div class="tc-brand">ROOTD &middot; via Grab</div></div>
+      <div class="tc"><div class="tc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="tc-text">"Super fresh acai bowls. Love the halal-certified ingredients!"</p><div class="tc-name">Farah Z.</div><div class="tc-brand">Acai &amp; Co &middot; via Grab</div></div>
+    </div>
+  </div>
+  <div class="sec"><div class="trans-card"><span style="font-size:22px;flex-shrink:0">&#127807;</span><div><h4>New Platform, Familiar Brands - Honest About It</h4><p>Tassто Delivery is newly launched. Same beloved brands from Grab, now direct. Enjoy <strong>3km free delivery all month</strong>, <strong>20% off your first order</strong>, and Cash on Delivery. Your feedback shapes us. Thank you for your early support!</p></div></div></div>
+  <div class="sec" style="margin-bottom:8px"><div style="font-size:10px;letter-spacing:2px;color:#4D8EFF;text-transform:uppercase;font-weight:700">Our Brands</div></div>
+  <div class="sec"><div class="bgrid" id="bgrid"></div></div>
+
+  <div class="footer"><div class="fin">
+    <div style="display:flex;align-items:center;gap:11px;margin-bottom:26px">
+      <div class="ni">T</div>
+      <div><div style="font-family:'Playfair Display',serif;font-weight:900;font-size:17px">Tassто <span style="color:#60A5FA">Delivery</span></div><div style="font-size:9px;color:#0d1628;letter-spacing:2px">DELIVERING GREATNESS</div></div>
+    </div>
+    <div class="fgrid">
+      <div class="fcol"><div class="fcol-lbl">Coverage</div><p>&#128205; Klang Valley, Malaysia<br>&#8987; 30-45 min delivery<br>&#128722; Min. order RM25<br>&#127881; Free delivery above RM100</p></div>
+      <div class="fcol"><div class="fcol-lbl">Contact Us</div><p><a href="https://wa.me/60112679415">&#128172; +60 11-2679 4152</a><br>&#128231; tasstodelivery@gmail.com<br><a href="https://instagram.com/tasstodelivery" class="ig">&#128247; @tasstodelivery</a></p></div>
+    </div>
+    <div style="margin-bottom:18px"><div class="fcol-lbl">Payment Methods</div><div class="pchips"><span class="pca">&#128181; Cash on Delivery</span><span class="pcs">&#128179; Card (soon)</span><span class="pcs">&#127981; FPX (soon)</span><span class="pcs">&#128091; Touch n Go (soon)</span><span class="pcs">&#128241; GrabPay (soon)</span></div></div>
+    <div class="fchips"><span class="fc">&#9752;&#65039; Muslim-Friendly</span><span class="fc">&#128274; Secure</span><span class="fc">&#10003; 4+ Yrs on Grab</span><span class="fc">&#11088; 4.7 Rating</span><span class="fc">&#127807; New &amp; Growing</span></div>
+    <div class="fcopy">&#169; 2025 Tassто Delivery &middot; Klang Valley, Malaysia &middot; Proudly serving since 2020 on Grab</div>
+  </div></div>
+</div>
+
+<div id="v-brand" class="view">
+  <div id="bh" class="bh"><div class="bh-in">
+    <div id="bh-logo"></div>
+    <div id="bh-cat" class="bhcat"></div>
+    <div id="bh-name" class="bhname"></div>
+    <div id="bh-tag" class="bhtag"></div>
+    <div id="bh-badges" class="bh-badges"></div>
+    <div class="babout"><div id="ba-lbl" class="ba-label"></div><p id="ba-txt" class="ba-text"></p><div class="ba-chips"><span class="bac">&#9752;&#65039; Muslim-Friendly</span><span class="bac">&#128737; Pork-Free</span><span class="bac">&#10003; Halal-Certified Suppliers</span></div></div>
+    <div class="ctabs" id="ctabs"></div>
+  </div></div>
+  <div class="mlist" id="mlist"></div>
+</div>
+
+<div id="v-cart" class="view"><div class="cwrap fade-up">
+  <h2>Your Cart</h2>
+  <p id="csub" style="color:#374151;font-size:13px;margin-bottom:26px"></p>
+  <div id="cbody"></div>
+</div></div>
+
+<div id="v-checkout" class="view"><div class="chwrap fade-up">
+  <h2>Checkout</h2>
+  <p style="color:#374151;font-size:13px;margin-bottom:26px">Complete your order below</p>
+  <div class="steps">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div class="sdot" id="sd1" style="background:#1A56DB;border:2px solid #6366F1">1</div><span class="slbl" style="color:#60A5FA">Delivery</span></div>
+    <div class="sline" id="sl1" style="background:#0a1020"></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div class="sdot" id="sd2" style="background:#0a0d14;border:2px solid #141b26">2</div><span class="slbl" style="color:#1F2937">Payment</span></div>
+    <div class="sline" id="sl2" style="background:#0a1020"></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div class="sdot" id="sd3" style="background:#0a0d14;border:2px solid #141b26">3</div><span class="slbl" style="color:#1F2937">Done</span></div>
+  </div>
+  <div id="co-s1">
+    <label class="lbl">Full Name</label>
+    <input class="inp" id="fn" placeholder="Your name" type="text"/>
+    <label class="lbl">WhatsApp Number (for live order updates)</label>
+    <div style="position:relative"><span style="position:absolute;left:13px;top:13px;font-size:17px">&#128241;</span><input class="inp" id="fp" placeholder="+60 12 345 6789" type="tel" style="padding-left:40px;margin-bottom:0"/></div>
+    <div class="wan" style="margin-top:7px">&#10003; You will receive live WhatsApp updates as your order progresses</div>
+    <label class="lbl">Delivery Address</label>
+    <textarea class="inp" id="fa" placeholder="Street, area, city, postcode..."></textarea>
+    <label class="lbl">Notes (optional)</label>
+    <input class="inp" id="fn2" placeholder="Unit number, landmark, gate code..."/>
+    <div class="infobox"><span style="font-size:19px">&#128205;</span><div>We have <strong style="color:#4ade80">10 kitchens</strong> across Klang Valley. We automatically assign the nearest one to you. Orders within <strong style="color:#4ade80">3km get free delivery</strong> this entire month!</div></div>
+    <button class="cobtn" onclick="goStep2()">Continue to Payment &#8594;</button>
+  </div>
+  <div id="co-s2" style="display:none">
+    <label class="lbl">Payment Method</label>
+    <div class="payopts">
+      <div class="popt active" onclick="selPay(this,'cod')">&#128181; Cash on Delivery</div>
+      <div class="popt" onclick="selPay(this,'card')" style="font-size:11px">&#128179; Card<br><span style="font-size:9px;color:#1F2937">coming soon</span></div>
+      <div class="popt" onclick="selPay(this,'ewallet')" style="font-size:11px">&#128241; eWallet<br><span style="font-size:9px;color:#1F2937">coming soon</span></div>
+    </div>
+    <label class="lbl">Logistics Provider</label>
+    <div class="logopts">
+      <div class="lopt active" id="ll" onclick="selLog('lalamove')"><h4>&#128993; Lalamove</h4><p>Fast &amp; reliable</p><div class="sel">&#10003; Selected</div></div>
+      <div class="lopt" id="lg" onclick="selLog('grabexpress')"><h4>&#128994; GrabExpress</h4><p>Grab network</p></div>
+    </div>
+    <div class="osum" id="osum"></div>
+    <div class="secbs"><span class="secb">&#128274; SSL Secured</span><span class="secb">&#128179; Safe Payment</span><span class="secb">&#128737; Buyer Protected</span></div>
+    <button class="placebtn" id="pbtn" onclick="placeOrder()">Place Order</button>
+  </div>
+  <div id="co-s3" style="display:none;text-align:center">
+    <h2 style="font-family:'Playfair Display',serif;font-weight:900;font-size:26px;margin-bottom:7px">Processing...</h2>
+    <p style="color:#374151;font-size:13px;margin-bottom:30px">Finding your kitchen &amp; booking rider...</p>
+    <div class="plog" id="plog"></div>
+  </div>
+</div></div>
+
+<div id="v-tracking" class="view"><div class="trwrap fade-up" id="trc"></div></div>
+
+</div>
+
+<div id="sc"><button class="scbtn" onclick="showCart()">&#128722; View Cart <span class="scb" id="scb">0</span></button></div>
+<a id="wafab" href="https://wa.me/60112679415?text=Hi%20Tassто%20Delivery!%20I%20need%20help%20with%20my%20order." target="_blank">&#128172;</a>
+
+<script>
+const BRANDS = [
+  { id: "pasta_mafia", name: "Pasta Mafia", tagline: "The streets run with sauce.", emoji: '🍝', color: '#D4A847', bg: '#110900', category: "Pasta & More", story: "Pasta Mafia doesn't do ordinary. Every dish is made from scratch - real sauces, real pasta, real soul. From silky carbon...", menu: [
+    { id: "pasta_mafia_019008", bestseller: true, name: "Mac n Cheese with Roasted Garlic & Parmesan", price: 22.9, category: "Mac N Cheese" },
+    { id: "pasta_mafia_015472", bestseller: true, name: "Creamy Garlic Mushroom Spaghetti", price: 21.9, category: "Pasta in Sauce Dish" },
+    { id: "pasta_mafia_019484", name: "Chuck's Original Beef Burger", price: 27.9, category: "Signature Burgers" },
+    { id: "pasta_mafia_025822", name: "Crispy Cluck Duo", price: 52.9, category: "Super Combo Deals" },
+    { id: "pasta_mafia_024752", name: "Mac & Cheese Bites (3pcs)", price: 14.9, category: "Sides" },
+    { id: "pasta_mafia_077432", name: "Chicken Bolognese & Pulled Beef Carbonara", price: 39.9, category: "2pax Combo" },
+    { id: "pasta_mafia_011633", name: "Hot Wings 12Pcs", price: 31.9, category: "Sides" },
+    { id: "pasta_mafia_020247", name: "BLACK PEPPER WINGS (6PCS)", price: 20.9, category: "CRISPY WINGS" },
+    { id: "pasta_mafia_019413", name: "AGLIO OLIO WITH GRILL CHICKEN", price: 21.9, category: "Pasta in Sauce Dish" },
+    { id: "pasta_mafia_019113", name: "Tempting Trio", price: 40.9, category: "Super Combo Deals" },
+    { id: "pasta_mafia_027623", name: "BBQ MEATBALLS (5pcs)", price: 27.9, category: "SAUCY MEATBALLS" },
+    { id: "pasta_mafia_024065", name: "MAC N CHEESE WITH BEEF BACON", price: 24.9, category: "Mac N Cheese" },
+    { id: "pasta_mafia_036574", name: "Mashed Potato", price: 6.9, category: "Sides" },
+    { id: "pasta_mafia_012973", name: "SPHAGETI BEEF BOLOGNESE", price: 25.9, category: "Pasta in Sauce Dish" },
+    { id: "pasta_mafia_023082", name: "CRISPY ORIGINAL WINGS (6PCS)", price: 18.9, category: "CRISPY WINGS" },
+    { id: "pasta_mafia_030996", name: "Bite Bliss Bundle", price: 51.9, category: "Super Combo Deals" },
+    { id: "pasta_mafia_043294", name: "Mac & Cheese With Chicken Sausage", price: 22.9, category: "Mac N Cheese" },
+    { id: "pasta_mafia_042022", name: "Cheesy Fries", price: 10.9, category: "Sides" },
+    { id: "pasta_mafia_013109", name: "CHICKEN MEATBALLS ( 3)", price: 11.9, category: "Sides" },
+    { id: "pasta_mafia_036346", name: "Aglio Olio Vegetarian", price: 20.9, category: "Pasta in Sauce Dish" },
+    { id: "pasta_mafia_026794", name: "Pesto Mac n Cheese", price: 21.9, category: "Mac N Cheese" },
+    { id: "pasta_mafia_044536", name: "Spaghetti Aglio Olio", price: 20.9, category: "Pasta in Sauce Dish" },
+    { id: "pasta_mafia_032925", name: "Curly Fries", price: 13.9, category: "Sides" },
+    { id: "pasta_mafia_022812", name: "Penne Bolognese", price: 22.9, category: "Pasta in Sauce Dish" },
+    { id: "pasta_mafia_021929", name: "PENNE BEEF BOLOGNESE", price: 25.9, category: "Pasta in Sauce Dish" },
+    { id: "pasta_mafia_014495", name: "BEEF MEATBALLS ( 3)", price: 12.9, category: "Sides" },
+    { id: "pasta_mafia_032876", name: "Butter Chicken Pasta", price: 24.9, category: "Fusion Pasta" },
+    { id: "pasta_mafia_032210", name: "MAC N CHEESE WITH GRILL CHICKEN", price: 24.9, category: "Mac N Cheese" },
+    { id: "pasta_mafia_031137", name: "CREAMY GARLIC MUSHROOM SPHAGETI WITH GRILL CHICKEN", price: 25.9, category: "Pasta in Sauce Dish" },
+    { id: "pasta_mafia_042736", name: "PENNE CHICKEN BOLOGNESE", price: 24.9, category: "Pasta in Sauce Dish" }
+  ] },
+  { id: "chuck", name: "Chuck Smash Burgers", tagline: "Smashed. Stacked. Legendary.", emoji: '🍔', color: '#1A56DB', bg: '#130600', category: "Smash Burgers", story: "Built on one obsession: the perfect smash. Every patty is pressed hard onto a screaming-hot griddle, locking in a crispy...", menu: [
+    { id: "chuck_012651", name: "Coca Cola", price: 5.9, category: "Drinks" },
+    { id: "chuck_038430", bestseller: true, name: "Chuck Original", price: 27.9, category: "Smash Burgers" },
+    { id: "chuck_015899", bestseller: true, name: "Chuck Double Original", price: 31.9, category: "Smash Burgers" },
+    { id: "chuck_035607", name: "Chuck Triple Original", price: 38.9, category: "Smash Burgers" },
+    { id: "chuck_031923", name: "Chuck Original with Beef Bacon", price: 31.9, category: "Smash Burgers" },
+    { id: "chuck_023285", name: "Spicy Fried Chuckn Burger", price: 30.9, category: "Chuckn Burger" },
+    { id: "chuck_010560", name: "Fried Chuckn Burger", price: 27.9, category: "Chuckn Burger" },
+    { id: "chuck_038121", name: "Chuck Seasoned Curly Fries", price: 13.9, category: "Sides" },
+    { id: "chuck_017646", name: "Chuck Onion Rings", price: 13.9, category: "Sides" },
+    { id: "chuck_023536", name: "Quad Chuckn and Beef Combo", price: 124.9, category: "Chuck Combo" },
+    { id: "chuck_010118", name: "Twin Chuckn and Beef Combo", price: 65.9, category: "Chuck Combo" },
+    { id: "chuck_020142", name: "Golden Glow", price: 18.9, category: "Booster Juice" },
+    { id: "chuck_064779", name: "Red Reset", price: 18.9, category: "Booster Juice" },
+    { id: "chuck_025561", name: "Sprite", price: 5.9, category: "Drinks" }
+  ] },
+  { id: "hot_diggity", name: "Hot Diggity", tagline: "Dogs done right.", emoji: '🌭', color: '#F39C12', bg: '#130600', category: "Hot Dogs", story: "Hot Diggity takes the humble hot dog and makes it worth talking about. Loaded, sauced, and stacked with toppings that ac...", menu: [
+    { id: "hot_diggity_025339", bestseller: true, name: "Coke", price: 5.9, category: "Beverage's" },
+    { id: "hot_diggity_019528", name: "Classic American Dog", price: 13.9, category: "Hot Diggy Hot Dogs" },
+    { id: "hot_diggity_046167", name: "Crispy Chicken Dog", price: 16.5, category: "Hot Diggy Hot Dogs" },
+    { id: "hot_diggity_031546", name: "Sprite", price: 5.9, category: "Beverage's" },
+    { id: "hot_diggity_030731", name: "Onion Rings", price: 13.9, category: "Add On's" },
+    { id: "hot_diggity_095226", name: "Combo Set", price: 20.9, category: "Combo Set" },
+    { id: "hot_diggity_016326", name: "Crispy Fries", price: 7.9, category: "Add On's" },
+    { id: "hot_diggity_039054", name: "Mexican Salsa Dog", price: 14.9, category: "Hot Diggy Hot Dogs" },
+    { id: "hot_diggity_044564", name: "Cheesy Lava Dog", price: 15.5, category: "Hot Diggy Hot Dogs" },
+    { id: "hot_diggity_080692", name: "Double Trouble Dog", price: 17.9, category: "Hot Diggy Hot Dogs" },
+    { id: "hot_diggity_026527", name: "Cheesy Fries", price: 10.9, category: "Add On's" }
+  ] },
+  { id: "acai_co", name: "Acai & Co", tagline: "Pure. Bold. Beautiful.", emoji: '🫐', color: '#9B59B6', bg: '#0a0012', category: "Acai Bowls", story: "Acai & Co is where clean eating gets exciting. Premium acai, real fruits, superfoods, and textures that keep you coming ...", menu: [
+    { id: "acai_co_026665", bestseller: true, name: "Plain Yoghurt Acai", price: 31.9, category: "Yoghurt Bowl Acai" },
+    { id: "acai_co_022156", name: "Super Acai", price: 31.9, category: "Original Bowl Acai" },
+    { id: "acai_co_016286", name: "Original Acai", price: 31.9, category: "Original Bowl Acai" },
+    { id: "acai_co_019944", name: "Chia Acai", price: 32.9, category: "Original Bowl Acai" },
+    { id: "acai_co_014926", name: "Raspberry Acai", price: 32.9, category: "Signature Bowl Acai" },
+    { id: "acai_co_020899", name: "Mango Acai", price: 32.9, category: "Signature Bowl Acai" },
+    { id: "acai_co_035301", name: "Ultimate Acai", price: 31.9, category: "Original Bowl Acai" },
+    { id: "acai_co_012378", name: "Coconut Acai", price: 32.9, category: "Signature Bowl Acai" }
+  ] },
+  { id: "rootd", name: "ROOTD", tagline: "Eat well. Feel rooted.", emoji: '🥗', color: '#27AE60', bg: '#001205', category: "Healthy Bowls", story: "ROOTD believes food should work as hard as you do. Every bowl is designed by nutrition-forward thinkers who refuse to le...", menu: [
+    { id: "rootd_011111", bestseller: true, name: "Spice Root (Tom Yam Chicken)", price: 27.9, category: "ROOTD. Chicken Bowls" },
+    { id: "rootd_025500", name: "Spicy Stream (Tom Yam Salmon)", price: 39.9, category: "ROOTD. Salmon Bowls" },
+    { id: "rootd_023730", name: "Reset (Plain Chicken)", price: 27.9, category: "ROOTD. Chicken Bowls" },
+    { id: "rootd_014150", name: "Green Pulse (Pesto Chicken)", price: 27.9, category: "ROOTD. Chicken Bowls" },
+    { id: "rootd_022837", name: "Savor Flame (Marinara Beef)", price: 31.9, category: "ROOTD. Beef Bowls" },
+    { id: "rootd_023317", name: "Power Flow (Teriyaki Beef)", price: 31.9, category: "ROOTD. Beef Bowls" },
+    { id: "rootd_024765", name: "Golden Glow (Honey Soy Garlic Chicken)", price: 27.9, category: "ROOTD. Chicken Bowls" },
+    { id: "rootd_010212", name: "Garlic Drift (Honey Soy Garlic Salmon)", price: 39.9, category: "ROOTD. Salmon Bowls" },
+    { id: "rootd_027764", name: "Herbal Current (Pesto Salmon)", price: 39.9, category: "ROOTD. Salmon Bowls" },
+    { id: "rootd_035636", name: "Herb Charge (Pesto Beef)", price: 31.9, category: "ROOTD. Beef Bowls" },
+    { id: "rootd_013662", name: "Thai Ignite (Tom Yam Beef)", price: 31.9, category: "ROOTD. Beef Bowls" },
+    { id: "rootd_038840", name: "Zen Fire (Teriyaki Salmon)", price: 39.9, category: "ROOTD. Salmon Bowls" },
+    { id: "rootd_023806", name: "Red Earth (Marinara Chicken)", price: 27.9, category: "ROOTD. Chicken Bowls" },
+    { id: "rootd_013528", name: "Still Waters (Marinara Salmon)", price: 39.9, category: "ROOTD. Salmon Bowls" },
+    { id: "rootd_073398", name: "Golden Glow", price: 18.9, category: "Booster Juice" },
+    { id: "rootd_016751", name: "Sweet Ember (Honey Soy Garlic Beef)", price: 31.9, category: "ROOTD. Beef Bowls" },
+    { id: "rootd_111358", name: "Red Reset", price: 18.9, category: "Booster Juice" },
+    { id: "rootd_036439", name: "Flow Bowl (Teriyaki Chicken)", price: 27.9, category: "ROOTD. Chicken Bowls" }
+  ] },
+  { id: "mac_me_crazy", name: "Mac Me Crazy", tagline: "Macaroni madness, every bite.", emoji: '🧀', color: '#F1C40F', bg: '#110a00', category: "Mac Bowls", story: "Unapologetically obsessed with mac and cheese. Classic, loaded, topped, and twisted - every bowl starts with the perfect...", menu: [
+    { id: "mac_me_crazy_015120", bestseller: true, name: "Tom Yam Chicken Mac Bowl", price: 25.9, category: "Mac Bowl's" },
+    { id: "mac_me_crazy_026238", name: "Black Pepper Chicken Mac Bowl", price: 25.9, category: "Mac Bowl's" },
+    { id: "mac_me_crazy_064779", name: "Red Reset", price: 18.9, category: "Booster Juice" },
+    { id: "mac_me_crazy_017737", name: "Buttermilk Chicken Mac Bowl", price: 25.9, category: "Mac Bowl's" },
+    { id: "mac_me_crazy_020142", name: "Golden Glow", price: 18.9, category: "Booster Juice" },
+    { id: "mac_me_crazy_026654", name: "Atomic Chicken Mac Bowl", price: 25.9, category: "Mac Bowl's" },
+    { id: "mac_me_crazy_013307", name: "BBQ Chicken Mac Bowl", price: 25.9, category: "Mac Bowl's" },
+    { id: "mac_me_crazy_013153", name: "Sprite", price: 5.9, category: "Beverages" },
+    { id: "mac_me_crazy_032252", name: "Coke", price: 5.9, category: "Beverages" },
+    { id: "mac_me_crazy_025610", name: "Salted Egg Mac Baller", price: 22.9, category: "Mains" },
+    { id: "mac_me_crazy_014238", name: "Tom Yum Cheese Mac", price: 21.9, category: "Mains" },
+    { id: "mac_me_crazy_050145", name: "Sambal Mac Attack", price: 22.9, category: "Mains" }
+  ] },
+  { id: "chikrepublic", name: "ChikRepublik", tagline: "Fried to perfection. Always.", emoji: '🍗', color: '#E74C3C', bg: '#120200', category: "Fried Chicken", story: "ChikRepublik is the republic of fried chicken done right. Brined, seasoned, and fried to golden perfection - every piece...", menu: [
+    { id: "chikrepublic_037984", bestseller: true, name: "Cheese Powder", price: 31.9, category: "Signature Fried Chicken Sets" },
+    { id: "chikrepublic_035449", name: "Spicy Tender's", price: 30.9, category: "Tender's" },
+    { id: "chikrepublic_020778", name: "Fire Spicy", price: 31.9, category: "Signature Fried Chicken Sets" },
+    { id: "chikrepublic_010012", name: "Family Feast (20 pcs Chicken + 4 Rice + 4 Coke + 2 Dips)", price: 99.9, category: "Combo Sets" },
+    { id: "chikrepublic_017392", name: "Classic Crispy", price: 28.9, category: "Signature Fried Chicken Sets" },
+    { id: "chikrepublic_032708", name: "Set Meal Box", price: 22.9, category: "Set Meal Box" },
+    { id: "chikrepublic_020599", name: "Party Pack (30 pcs Chicken + 6 Rice + 6 Coke + 3 Dips)", price: 139.9, category: "Combo Sets" },
+    { id: "chikrepublic_029554", name: "Black Pepper Tender's", price: 30.9, category: "Tender's" },
+    { id: "chikrepublic_027748", name: "Korean Fried Chicken Bowl", price: 22.9, category: "Chicken Rice Bowls" },
+    { id: "chikrepublic_037988", name: "Honey Garlic Soy", price: 30.9, category: "Signature Fried Chicken Sets" },
+    { id: "chikrepublic_010624", name: "Gochujang Chicken Nuggets (6 pieces)", price: 14.9, category: "Snacks" },
+    { id: "chikrepublic_020768", name: "Garlic Flakes", price: 30.9, category: "Signature Fried Chicken Sets" },
+    { id: "chikrepublic_025758", name: "Gochujang Chicken Bowl", price: 22.9, category: "Chicken Rice Bowls" },
+    { id: "chikrepublic_015353", name: "Buttermilk Tender's", price: 30.9, category: "Tender's" },
+    { id: "chikrepublic_012943", name: "Black Pepper", price: 30.9, category: "Signature Fried Chicken Sets" },
+    { id: "chikrepublic_016295", name: "Original Tender's", price: 28.9, category: "Tender's" },
+    { id: "chikrepublic_024837", name: "Butter Chicken Fries", price: 15.9, category: "Snacks" },
+    { id: "chikrepublic_011733", name: "2 Pax Combo (10 pcs Chicken + 2 Rice + 2 Coke + 1 Dip)", price: 59.9, category: "Combo Sets" },
+    { id: "chikrepublic_014299", name: "Spicy Basil Chicken Bowl", price: 22.9, category: "Chicken Rice Bowls" },
+    { id: "chikrepublic_024255", name: "Cheesy Tender's", price: 30.9, category: "Tender's" },
+    { id: "chikrepublic_038484", name: "Honey Soy Garlic Chicken Bowl", price: 22.9, category: "Chicken Rice Bowls" },
+    { id: "chikrepublic_017664", name: "Cheesy Chicken Bites (6 pieces)", price: 14.9, category: "Snacks" },
+    { id: "chikrepublic_028170", name: "Loaded Fries with Sambal Cheese", price: 14.9, category: "Snacks" }
+  ] },
+  { id: "pizza_co", name: "Pizza N Co", tagline: "Crafted with fire and soul.", emoji: '🍕', color: '#F39C12', bg: '#1a0800', category: "Pizza", story: "Pizza N Co was built on the belief that great pizza should be accessible, not pretentious. Stone-baked bases, premium to...", menu: [
+    { id: "pizza_co_020581", bestseller: true, name: "Spicy Sambal Chicken (Regular)", price: 29.9, category: "Mains" },
+    { id: "pizza_co_078216", name: "Solo Deal", price: 29.9, category: "Combos" },
+    { id: "pizza_co_069776", name: "Smoky BBQ Chicken (Regular)", price: 29.9, category: "Mains" },
+    { id: "pizza_co_111818", name: "Hawaiian Chicken (Regular)", price: 28.9, category: "Mains" },
+    { id: "pizza_co_026410", name: "Add Beef Pepperoni", price: 5.9, category: "Add-Ons" },
+    { id: "pizza_co_039536", name: "Add Chicken", price: 5.9, category: "Add-Ons" },
+    { id: "pizza_co_043433", name: "Creamy Mushroom (Regular)", price: 28.9, category: "Mains" },
+    { id: "pizza_co_076629", name: "Beef Pepperoni (Regular)", price: 29.9, category: "Mains" },
+    { id: "pizza_co_067751", name: "Buddy Combo", price: 49.9, category: "Combos" },
+    { id: "pizza_co_122909", name: "Classic Margherita (Regular)", price: 24.9, category: "Mains" },
+    { id: "pizza_co_093383", name: "Mutton Masala (Regular)", price: 29.9, category: "Mains" },
+    { id: "pizza_co_102770", name: "Hawaiian Chcien (Regular)", price: 38.9, category: "Mains" },
+    { id: "pizza_co_111377", name: "Cheezy Overload (Regular)", price: 27.9, category: "Mains" },
+    { id: "pizza_co_048321", name: "Extra Cheese", price: 4.9, category: "Add-Ons" },
+    { id: "pizza_co_094093", name: "Loco Mexicana Spicy Beef (Regular)", price: 29.9, category: "Mains" },
+    { id: "pizza_co_058173", name: "Party Box", price: 69.9, category: "Combos" },
+    { id: "pizza_co_015567", name: "Cheese Dip", price: 3.5, category: "Add-Ons" }
+  ] },
+  { id: "taco_fix", name: "Taco Fix", tagline: "Your daily fix. No apologies.", emoji: '🌮', color: '#E8302C', bg: '#1a0000', category: "Tacos & More", story: "Taco Fix is your go-to when only a taco will do. Inspired by the bold, unapologetic flavours of Mexican street food, eve...", menu: [
+    { id: "taco_fix_033664", bestseller: true, name: "Lemonade", price: 6.9, category: "Drinks" },
+    { id: "taco_fix_048213", name: "Veggie Nachos", price: 14.9, category: "Nachos" },
+    { id: "taco_fix_010488", name: "Coke", price: 4.9, category: "Drinks" },
+    { id: "taco_fix_064015", name: "Beef Nachos", price: 19.9, category: "Nachos" },
+    { id: "taco_fix_049215", name: "Pulled Beef Burrito", price: 23.9, category: "Burritos" },
+    { id: "taco_fix_035311", name: "Fresh Salsa Cup", price: 4.9, category: "Add Ons" },
+    { id: "taco_fix_075823", name: "Family Platter", price: 69.9, category: "Combos" },
+    { id: "taco_fix_045309", name: "Combo A", price: 28.9, category: "Combos" },
+    { id: "taco_fix_062937", name: "Combo B", price: 36.9, category: "Combos" },
+    { id: "taco_fix_052547", name: "Pulled Lamb Burrito", price: 25.9, category: "Burritos" },
+    { id: "taco_fix_078503", name: "Tortilla Chips", price: 8.9, category: "Add Ons" },
+    { id: "taco_fix_038612", name: "Triple Taco Set", price: 36.9, category: "Tacos" },
+    { id: "taco_fix_100426", name: "Pulled Chicken Chimichanga", price: 22.9, category: "Chimichangas" },
+    { id: "taco_fix_022883", name: "Sprite", price: 4.9, category: "Drinks" },
+    { id: "taco_fix_056601", name: "Chicken Nachos", price: 17.9, category: "Nachos" },
+    { id: "taco_fix_014612", name: "Single Taco", price: 12.9, category: "Tacos" },
+    { id: "taco_fix_039914", name: "Pulled Chicken", price: 21.9, category: "Burritos" },
+    { id: "taco_fix_029580", name: "Cheesy Fries", price: 9.9, category: "Add Ons" },
+    { id: "taco_fix_019738", name: "Mac & Cheese", price: 9.9, category: "Add Ons" },
+    { id: "taco_fix_028370", name: "Double Taco Set", price: 28.9, category: "Tacos" },
+    { id: "taco_fix_027893", name: "Pulled Lamb Chimichanga", price: 26.9, category: "Chimichangas" },
+    { id: "taco_fix_017649", name: "Pulled Beef Chimichanga", price: 24.9, category: "Chimichangas" },
+    { id: "taco_fix_083874", name: "Party Platter", price: 99.9, category: "Combos" }
+  ] },
+];
+const LOGOS = {
+  pizza_co: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCABQADUDASIAAhEBAxEB/8QAGwAAAgMBAQEAAAAAAAAAAAAAAwQAAgUBBgf/xAArEAABBAEDAwQBBAMAAAAAAAABAAIDESEEEjEFE1EiQWFxIzKRofBCgbH/xAAYAQADAQEAAAAAAAAAAAAAAAAAAgMEAf/EAB0RAAMBAQACAwAAAAAAAAAAAAABAhEDIUESMTL/2gAMAwEAAhEDEQA/APmyiiIyIu5wEHUtBqUfCcZE1uMFHDR8Z8BA3wM0gjkLi0JG+nIBSj4/cYPhAOQSiiiBCJ2JhDeawloWFzrpOsaCAN533Wzb8JW8K85OtZZACs51cLb0/S3jTiRw27mgmxwD/f5VJejNDWudvLpHFrdref5wovvKeGhcaaMYm/ekJ4xgL0kfRItPpXah9Tt3AOJDi1vP6SOftI9Y6ZFomNe2TacbmEg1fFH/AKPZE95bw4+VJaYMgFi6UXZAQ7wotBnYWMbRYPC3ul6OTXRx67VPce7qG6aNjQC6aTwbwALsk39LAiIoX5W50LUN6d1CDUy957GB72xsG78m07DX94Urz2Ot9HodH+Zs8kEk7WafUOh3EhzZWgEvc26yALPtlD07tXKyu/p2Sa+FwDnTdw4o3QBAFX/u84WbA7qMcY6hPqnaozROh2dvftaRZxYA4Tmo174ZpK1sYewCIFnbZbK4wMgcVflZXfHfCK51X2wsej1Wq3TR6i2Bkk8LYWOLHMYNoNY5N155OF5aWF8j5ZTqImENp2593Xs3zkLb1D9PrmMg0+qmExJ3nvPcG3+o5oZXn5JGRxu05a47ctN1fJBI858popV+VjBxSWtiLncXyouSDKi2GdsJGbA4TWnkfBK2SN1OabzwftZ8LqNcptlk+w+1ykmsY0P2hxriXhzjZP8Ai5gez9rFJ2Tqcwi7bSyNpPEGnaw/ubKyzIcXn4Vi4k3xalXGWWVsrIzu24+knJskknyT7lLuj20mLN1aFIQRkUqJYI/IvIPVhRVe4kqJiTKxGnHymG+ohKty4I+72tAQxpoaPn6RqbWXOH0lI69uftHa6xlw+lxlUzklkinFDLABk2rvAPJAHwhVzZQGg30DgqLj6BwLUXSbw//Z",
+  taco_fix: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCABQAFADASIAAhEBAxEB/8QAGgABAAMBAQEAAAAAAAAAAAAAAAIEBQMBBv/EADAQAAEEAQMCAwUJAQAAAAAAAAEAAgMEEQUSIRMxQXGRIjJhgaEjQkRRUpLB0fDy/8QAGgEBAAMBAQEAAAAAAAAAAAAAAAECAwQFBv/EACMRAAMAAQMEAgMAAAAAAAAAAAABAhEDITEEEhNRIvBBscH/2gAMAwEAAhEDEQA/AKKIi84+yCIiEhERCAiIgCIiAIinAYxMwzNLo8+0B3IR7BkEWxai0+GpHKIZMzNJZ7XY48eVCfT449JbKAeu1rXO58D8FitadtuTFa8vG3JlItaOvSgrVnWmOe6f727AavIalRjLU7yZ4YnbWBp7/wCynmXoeZejKRXtSrRRNgmgBbHM3O0nOP8AZVFaTSpZRpFKllBERWLhERAalkxzVNOi6jOOHc+727q8bVOazPDvIL49hcXDZgfl6rF09rXX4GuAc0vGQR3Wlf3RksNGJkJeGtlAGTyuO4SpR95OK4SpT95PNkF2pUa6xGzojbIC7B+Xoo1zWkr3KcUwYHOzG6Q9xx/S6yCCPWjC+GPpSsDcbRwfgqWshlOtFUga0zEjLy3kknA/v5JK7mpWd91+yjpJbvbn+kNZtxMjggiPXdWZ9o5nut7dz/Cy2Wd2cxuwDglpDvp3+i7aTpw1O1s9plaMBzju5/6JySfBfVt0ug2LpinBt+LAT691terp9P8ADlnFHUdRjMtJesHyrXBzQ5pyCMgr1dr9JmnXjXhz0Xt6rGk52c4I8s9lxWqpUsrg9jR1PJCoIiKTQ70pGw3IZHnDWuySp2rPVvOeHuMW8OAJOMeSqoquE67irhOu42HXah1N9ouLg1gDBtPLlS1WeO9Sgk/FxkbmgY3DzVRFWdJS1S/BjXTRU9r9YLOkaizTqDo2VppJnvLjuAYAOzQT5DwXs+qX7GQZhAz9MIwf3Hn0wqqKfHDp1jcpHRxPO5FrA0k8lzu7iSSfMlSRFodaSSwgiIoJCIiAIiIAiIgCIiA//9k=",
+  mac_me_crazy: "data:image/jpeg;base64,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",
+  pasta_mafia: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCABQAFADASIAAhEBAxEB/8QAGwABAAMAAwEAAAAAAAAAAAAAAAUGBwIDBAH/xAAyEAABAwMCAwUIAQUAAAAAAAABAAIDBAUREiEGMUETFCIyURYjYXGBkaGx0RVDUpKy/8QAGQEAAwEBAQAAAAAAAAAAAAAAAAIDAQQF/8QAJhEAAgIBAwMDBQAAAAAAAAAAAAECEQMSEzEEIUEUUVJhgZGh8P/aAAwDAQACEQMRAD8AzZERABFO0NEx0LO1ja+M9XDYn4OyP+vovTduFZaaWmFPgd4AwHyAAOPMZOOQ3U3kinTY2l1ZWUV0pODqHZlZcZHSnIxBH4cjnuefXfAXOo4Hp5oybXcRJIBnRKBv9R/Cm+pxp03+mbtyKQi76yknoal9PUxuilYcFrl0K6d90IERFoBERAHoo62oope0ppnxO64Ox+Y6rS6Vk9Vw5FcLjIZZBF2oYA0NDfqOo9Vli2KymK4cM0jf7clMI3aemBpP6Xn9dLQoy+pbErtELPVWyGqbSQye8jGGa36Ws1El2roRjkuMFVGZYZaZz5JoqbyRvzqfI7YD49T8lzuFRLbrgYKimpZYnRAlxZ4pmjbc+oXmtdDRmskbTxNZLUjLY857IHzHPoByWJLRfgbvdH3jCCO6WZ9cIXxVdC4MlDhg6TsR8d9/us+WscUiCg4Xrw0H3oDRqcXEkkAc/gPwsnVOilqxuuL7CZVTCIi7SQREQAVs4O4mbayaOtJ7o92pr+fZu/gqpop5McckdMjYycXaNSuUsVwvNOIXtlgbC2QvYdQHjGOXryXls1XBTXarnq5WxNYJGa5HbDDgf0VUuH7xDa5NUrJDu0+HcbOBO23ouV9utLWtlZTsf4p3SBzhjYhv52P3XKunaW34orr8nfxdxH/WZ2w02RRwnLc7F7v8iP0q2iLrx4444qMeCTbbthEROYEREAFL1VPS9iyGJjDUvZFoDA/Vqc0E6s7deiiFo9JabS2CkM1vhfrpI36tTtTpXA4HPrhQzZFjpseMbKrLbadlbT6GdpBh7HiN+vLmDzbHkdjgb4zhdfd4Yq2Rr6WJ7HU5mZhz8bNJ23BAJHIq5xWyzsdRa6CnY97WulLXPGkk4Gnf19ei7WWW3S65paCNxdOIgXatxr089Rzt8lz+qiub/vuPtlEgt7JbZJKWtE8mqSIa8ENbzAbnJz4v9VErRK62Wc265ugo4WPhhe+FzS7OBkZ3Prv8iFna6MOTctiSjQREVxAiIgApaPiS7xRMjZWvDIwGtGluwHLp0USiWUYy5VmptcEz7UXkAgVz8HYjS3f8J7VXrGO/yYznyt5/ZQyJdrH8V+A1P3JWfiO7VEDoJa17ontLC3S3ynmOSikRNGKjwqBtvkIiJjD/2Q==",
+  hot_diggity: "data:image/jpeg;base64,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",
+  chuck: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCABQAFADASIAAhEBAxEB/8QAGgABAAMBAQEAAAAAAAAAAAAAAAQFBgIDAf/EAC4QAAICAQMCBAUDBQAAAAAAAAECAAMRBAUSITEGE0FxIjNRYYEycpEUUqHB0f/EABgBAQEBAQEAAAAAAAAAAAAAAAAEBQID/8QAKBEAAgEEAQIEBwAAAAAAAAAAAAECAwQRIfASMRMUQtEiUWFxgZHB/9oADAMBAAIRAxEAPwDCxEQBERAEREAREQBERAEREAS82vw7bq61v1Lmmpv0qP1N9PaV201027np11DKtXPLcjgYHXrNw+6aBMhtbp+p68W649O0hu69SGIU1spoU4y3Ij17BttSjOm54GSXYsT9ot2DbbPhbTrWe2ayV6/adNvW38jxtZyeo8upifuc49pwd/0xwUo1VgboPgAB/kzNXmXvZaoQekjPbxsNm3p59TGzT+uRhk9/+ymmw1O9LfprKk0LEWoU+KxRn0mUuoajiGZGJ/tOcYmtbTqOOKncjr0HH4orR5RESolEREAmaTiKWKGoXch8zGAv2zJtVgHlZK8grHKZwPwBKmhS1yAAnqD2z/iXDMQ5fNgZVY9FOOvvJ6i2bFlNuGVrHvk8BaWqS4Gx2NflAEHBY+uZ0cDW8iLg3R2ViAqgTsZdKnvXBrPPGVCjPb1nwFsr5qCu0ZUHnxz69MTjJR0vWX8n25xHnZU1z12FULo4U4OQR3HYSLr7i9vl9CKyRnJJP5Mns+PLJZUNjBhgN1PaQtfQK2NnI8nY5Urj8j7Tum97J7qLVNuP0z2/H8IcREoMcREQD30TrXqkdiQB9Bkk/SWv9Jq7V8saHUlChUkJw9c9AZSKxVgw7g5E11Pi3TmoG/T2iz1CYIJklx4iadOOS23r9MXBvC57EOvbNxyxXRcc8QOdi9AJ7psu5FuRGmQjPEmxmIz7d50/i6kfL0dh/c4Ejv4uuPy9JUP3OTJcXUvSlz7nv5lL18/RLXYNUcctTp0wABxqJIx7mZ/eK7NLrbNK9vmLWQQeIHcZ/wByZb4o3B1IQU159VTJH8ymsse2xrLGLuxyWJySZTb06ylmq0T1rjrWItnMREsIxERAEREAREQBERAEREA//9k=",
+  chikrepublic: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCABQAFADASIAAhEBAxEB/8QAGgABAAIDAQAAAAAAAAAAAAAAAAQFAgMGB//EACsQAAICAQQBAgYBBQAAAAAAAAECAAMEBRESITETQRQVIjJRYYEGcZHB0f/EABcBAQEBAQAAAAAAAAAAAAAAAAACAwH/xAAiEQEAAgIABQUAAAAAAAAAAAAAAQIDESEiMVHwEkGh0eH/2gAMAwEAAhEDEQA/APRYiJx0iIgIiICIiAiIgIiICIiAJABJOwHZM1UZNGQvKi6u0bA/QwPRkPWKVzaq8Hchrm5FgduCr2W/1/Mr8LFr0bWFxsWo2fEoSwNg3RVPTe3nfx+pM2mJbVxxNd74uhiIlMSIiBhfalFFl1h2StSzH9CU3zrLXAbOtwFTGIDVk2/UdyANxt153lvlULlYttDkhbEKkj23lK+m6pbpTafa+IalVVRxy5NsQRv+OhItv2b4opMc3f4TrNXxyqNi2U3g2cG2s226J/nxND67UukrmBFNxrWz0OfYBbbztNOVot9upPkVtUtbWo4HYOwQqfb8mRq/6ezKtPuxVtpYX118ixO6upHg7fbtJmbtK0w6jc9v1YYup0JdlnMrXEyKyosLWcwQR9IB/wA9TN8jSvmNWW+TT8QawiHn7HwZAfQL62Pw7V8Ev9asF2ViCuxUsO+vYyMNKyWycrCpqprreipXZixC9kniSOzG7R1hXoxzxi3nn0v8rVMajFstW1LGXmFQN9zKNyv95GbXcc4lV1JS12etHrV+0L/8lfZoOaxaoWUeiLbbFYk8jzUjvr2mZ0PMtep7Wx0akUooQnZlRtyT15jd+yYphiOMrOvVsYUI+TdTQXdlUepy32O3mWE5/E0fNwr0vqONa+zoy2E7AF+QI68zoJdZmerHLWkTySRESmRERAREQEREBERAREQEREBERAREQERED//Z",
+  acai_co: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAtAFADASIAAhEBAxEB/8QAGwABAAIDAQEAAAAAAAAAAAAAAAQFAQIDBgf/xAAqEAABBAEDBAECBwAAAAAAAAABAAIDEQQFEhMhMUFRYQYyFSIjUoGRsf/EABYBAQEBAAAAAAAAAAAAAAAAAAABAv/EABgRAQEBAQEAAAAAAAAAAAAAAAABEQIh/9oADAMBAAIRAxEAPwD6SiIgIi0le5kZc1u4jxdIMte197XB1GjR7H0sghwsEEewqZucA4cDHHmcRuAtvu77fClYWVE3HYxrXAkbg0DwT3VxcWCLSORsrA5hsFbqIIiICIiAuWRFzY8kf7hSqvqrU5tK0d0+MWiYvaxpcLA8m/4BVcdeyzNmTtmgGNFBubE4U4niD7HvqaI9LU5tmtTm31dP/TdE10boYmNdW1wq/XTqo7JjNvfFM5wBIax4+4Efb89fKg6FrOTqMmAycxvEuPI6UBoova8Cwun09q0uZqmoYk0sbhE88LWNr8ocRY+O3fzat5s0yxeYsPDGWhoYCbDR2aPS7rxsut6nwTvbkQN5MjijbsG+IB7m9vIIHc+bXpdHy352k4uVIAHyxhzgO1qXmz0vNiaiIssiIiCNmYWPmtY3JjEjWO3tB90R/hKrpdB01poafyXHxbg43t/v47q6RXbF2qvFwMbFyOeHCfHIN3UO7biLFX8WtcbT8XEzZMrHwXxzSXuLXdDfxdd+qtkTabVR+C6dM7I5NPDTkG5CT3IN2KPTr6U/FxIcRpbAwsZQG2yQKFCh4UhE2m0REUR//9k=",
+  rootd: "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCABQAFADASIAAhEBAxEB/8QAGwABAAMBAQEBAAAAAAAAAAAAAAEEBQIDBgf/xAAtEAABBAEDAgUEAQUAAAAAAAABAAIDBBEFEiETMRQyQVFhBiKBwXEVQpGh0f/EABgBAQEBAQEAAAAAAAAAAAAAAAABAwIE/8QAHhEAAwACAgMBAAAAAAAAAAAAAAEREiECEwMxQVH/2gAMAwEAAhEDEQA/AP0JERZHYREQBERAEREAREQBERAFT1Wearp0s9cNL48H7hkYzyrihzQ5pa4AgjBB9VHtFTjMbSNebekEE7BHMfKR5Xf8K51fX205TBWY2SVvmc7yt+PkrwtfT4rOfaqS7REDI1jhy0jng+3C6q/TzZTHNZl3scBIWNGNxPJyfysb5Jj9N54rl8NfS5prGnwzWABJINxwMDGeP9K0gAAAAAA4ACLdaR526wiIgCIsrW7Niu6myvL0jNLsc7aDxx7qNxUvFZOGquZC8Ru6QaX+gccBY0Goz1rd2CzKyyyvF1RI1oaf4OF4+J1RumjUzYjLfP4fZxtzjuuc0d9bL88GqTxvYZ6kbXgtIbG4nB+Sphh1SFjW9epI1oAAcxwOP5Crz6hPbt1qtF4h6sQmfIW7i0ewUQTXpLVjTn2mtnj2vZOIwdzfYj8rmqljm4bEZeY29QND8chpyF0sLSpr9lk88twFkLnsLOmPuwO+V4QXdTGlDUjZZKxp++J0YHAOO4V7F+E63fZ9Ii4hlbNBHK3yvaHD8rtaGYWVrdKS4+kGRdSNkuZBn+3haqHscd1Gqoy8Xi6jFqaY+B1+n0sVZwTHKMZGfQ+vCrmLUzpY0vweDjZ1942bc91rR+MD4upyM/ftx2wP3lTF4rAEzSCQ4EtI47EfsLPFGmb9lCajPRuVrVSLxAjhEL4wcEgDuF66bXsP1KxqFqLomRoYyMnJAHv/AIVprbeWgvG3aMk4zu2n94Uyi10oOmcvyDJjAVxS2R8m9FTSak9encZLGWukle5oyOQRws+CpqR0j+mioIw4ndK+QYAJz2C2HC7h+087uM4xjnt8du/ypd4vpPGHb8NII29/UKYouTt0TT60b3VnQbIIWtbHJuzv4549FbUNztGRg45UrRaMm6ERFQEREAREQBERAEREB//Z",
+};
+const CONFIG = {
+  ownerEmail: "tasstodelivery@gmail.com",
+  whatsappNumber: "60112679415",
+  whatsappDisplay: "+60 11-2679 4152",
+  email: "tasstodelivery@gmail.com",
+  instagram: "@tasstodelivery",
+  currency: "RM",
+  minOrder: 25,
+  deliveryFee: 7.00,
+  freeDeliveryThreshold: 100,
+  freeDeliveryRadius: 3,
+  firstOrderDiscount: 0.20,
+  coverageArea: "Klang Valley",
+};
+const GRAB_REVIEWS = {
+  pasta_mafia:   { rating: 4.8, count: "2.1k", tag: "4+ years on Grab" },
+  chuck:         { rating: 4.7, count: "1.4k", tag: "4+ years on Grab" },
+  hot_diggity:   { rating: 4.6, count: "890",  tag: "4+ years on Grab" },
+  acai_co:       { rating: 4.9, count: "1.2k", tag: "4+ years on Grab" },
+  rootd:         { rating: 4.8, count: "980",  tag: "4+ years on Grab" },
+  mac_me_crazy:  { rating: 4.7, count: "760",  tag: "4+ years on Grab" },
+  chikrepublic:  { rating: 4.8, count: "1.8k", tag: "4+ years on Grab" },
+  pizza_co:      { rating: 4.6, count: "1.1k", tag: "4+ years on Grab" },
+  taco_fix:      { rating: 4.7, count: "640",  tag: "4+ years on Grab" },
+};
+
+const KITCHENS=[{id:'K01',name:'LOCO TTDI',address:'Taman Tun Dr Ismail, KL',lat:3.1478,lng:101.6298},{id:'K02',name:'LOCO Bangsar',address:'Bangsar, KL',lat:3.1301,lng:101.6726},{id:'K03',name:'LOCO Mont Kiara',address:'Mont Kiara, KL',lat:3.1726,lng:101.6529},{id:'K04',name:'LOCO PJ',address:'SS2, Petaling Jaya',lat:3.1073,lng:101.6363},{id:'K05',name:'LOCO Cheras',address:'Cheras, KL',lat:3.0823,lng:101.7356},{id:'K06',name:'LOCO Subang',address:'Subang Jaya',lat:3.0456,lng:101.5811},{id:'K07',name:'LOCO Ampang',address:'Ampang',lat:3.1598,lng:101.7558},{id:'K08',name:'LOCO Kepong',address:'Kepong, KL',lat:3.2115,lng:101.6344},{id:'K09',name:'LOCO Sri Petaling',address:'Sri Petaling, KL',lat:3.0681,lng:101.6892},{id:'K10',name:'LOCO Wangsa Maju',address:'Wangsa Maju, KL',lat:3.2019,lng:101.7352}];
+const STAGES=[{label:'Order Received',msg:id=>`Order ${id} received! Routing to nearest kitchen now.`},{label:'Kitchen Preparing',msg:id=>`Your order ${id} is now being prepared fresh. Freshness guaranteed!`},{label:'Rider Assigned',msg:id=>`Rider assigned for order ${id}! Heading to kitchen now.`},{label:'On the Way',msg:id=>`Order ${id} is ON THE WAY! Your food is heading to you.`},{label:'Delivered',msg:id=>`Order ${id} DELIVERED! Enjoy your meal! Thank you for choosing Tassто Delivery!`}];
+const MIN=25,DFEE=7,FREE=100,DISC=0.2;
+const fmt=p=>`RM ${Number(p).toFixed(2)}`;
+const genId=()=>`FCO-${Date.now().toString(36).toUpperCase()}`;
+const isFirst=()=>!localStorage.getItem('tassто_v2');
+const markOrdered=()=>localStorage.setItem('tassто_v2','1');
+const kw=n=>{const m=[['carbonara','pasta+carbonara'],['bolognese','pasta+bolognese'],['pesto','pesto+pasta'],['pasta','italian+pasta'],['mac','macaroni+cheese'],['smash','smash+burger'],['burger','gourmet+burger'],['fried chuckn','crispy+fried+chicken'],['chicken','fried+chicken'],['pizza','gourmet+pizza'],['taco','mexican+taco'],['birria','birria+taco'],['acai','acai+bowl'],['dragon','pitaya+smoothie+bowl'],['bowl','healthy+food+bowl'],['hot dog','gourmet+hotdog'],['fries','french+fries'],['onion ring','onion+rings'],['wings','chicken+wings'],['juice','fresh+juice'],['cola','coca+cola+drink'],['sprite','sprite+soda'],['cheese bite','mac+cheese+bites']];const l=n.toLowerCase();for(const[k,v]of m)if(l.includes(k))return v;return 'delicious+food+restaurant'};
+const hav=(a,b,c,d)=>{const R=6371,dA=(c-a)*Math.PI/180,dB=(d-b)*Math.PI/180,x=Math.sin(dA/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(dB/2)**2;return R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))};
+const near=(la,ln)=>KITCHENS.reduce((b,k)=>{const d=hav(la,ln,k.lat,k.lng);return d<b.d?{k,d}:b},{k:KITCHENS[0],d:Infinity});
+
+let cart={},brand=null,cat=null,pay='cod',logi='lalamove',order=null,stg=0,waMsgs=[],tmrs=[];
+
+const cc=()=>Object.values(cart).reduce((s,i)=>s+i.qty,0);
+const ct=()=>Object.values(cart).reduce((s,i)=>s+i.price*i.qty,0);
+
+// Particles
+function initP(){
+  const icons=['&#127829;','&#127828;','&#127790;','&#127837;','&#129472;','&#127831;','&#127789;','&#11088;','&#127979;','&#127823;'];
+  const c=document.getElementById('pc');
+  for(let i=0;i<14;i++){
+    const p=document.createElement('div');p.className='particle';
+    p.innerHTML=icons[i%icons.length];
+    p.style.cssText=`left:${4+(i*6.7)%90}%;font-size:${14+(i*2.3)%12}px;animation-duration:${17+(i*3.9)%20}s;animation-delay:${(i*2.7)%16}s`;
+    c.appendChild(p);
+  }
+}
+
+// Views
+function sv(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('v-'+id).classList.add('active');
+  document.getElementById('back-btn').style.display=id==='home'?'none':'block';
+  document.getElementById('sc').style.display='none';
+  window.scrollTo(0,0);
+  ucb();
+}
+const showHome=()=>{sv('home');brand=null};
+const showCart=()=>{sv('cart');renderCart()};
+const showBrand=b=>{brand=b;cat=null;renderBP(b);sv('brand')};
+function goBack(){
+  const id=document.querySelector('.view.active').id.replace('v-','');
+  if(id==='brand')showHome();
+  else if(id==='cart')brand?showBrand(brand):showHome();
+  else if(id==='checkout')showCart();
+  else showHome();
+}
+
+function ucb(){
+  const n=cc(),btn=document.getElementById('cart-btn'),sc=document.getElementById('sc');
+  if(n>0){
+    btn.className='active';
+    btn.innerHTML=`&#128722; <span class="cb">${n}</span>`;
+    if(document.getElementById('v-brand').classList.contains('active')){
+      sc.style.display='block';
+      document.querySelector('.scbtn').innerHTML=`&#128722; View Cart <span class="scb">${n}</span>`;
+    }
+  }else{btn.className='';btn.innerHTML='&#128722; Cart';sc.style.display='none'}
+}
+
+// Home grid
+function renderGrid(brands){
+  const g=document.getElementById('bgrid');g.innerHTML='';
+  brands.forEach(b=>{
+    const rev=GRAB_REVIEWS[b.id],logo=LOGOS[b.id];
+    const d=document.createElement('div');
+    d.className='bcard';
+    d.style.cssText=`background:${b.bg};border-color:${b.color}28`;
+    d.innerHTML=`
+      <div class="bcard-glow"></div>
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse 90% 55% at 50% 0%,${b.color}20 0%,transparent 65%);border-radius:22px;pointer-events:none"></div>
+      ${logo?`<img src="${logo}" class="blog" alt="${b.name}" onerror="this.style.display='none'"/>`:`<span class="bemoji">${b.emoji}</span>`}
+      <div class="bcat" style="color:${b.color}">${b.category}</div>
+      <div class="bname">${b.name}</div>
+      <div class="btag">${b.tagline}</div>
+      <div class="bfoot">
+        ${rev?`<div class="bstars"><span class="bstar">&#9733;</span><span class="bval">${rev.rating}</span><span class="bcnt">(${rev.count})</span></div>`:'<div></div>'}
+        <div class="border-btn" style="background:${b.color}">Order &#8594;</div>
+      </div>`;
+    d.onclick=()=>showBrand(b);
+    g.appendChild(d);
+  });
+}
+const filterBrands=q=>{document.getElementById('sclear').style.display=q?'block':'none';renderGrid(q?BRANDS.filter(b=>b.name.toLowerCase().includes(q.toLowerCase())||b.category.toLowerCase().includes(q.toLowerCase())):BRANDS)};
+const clearSearch=()=>{document.getElementById('sinp').value='';filterBrands('')};
+
+// Brand page
+function renderBP(b){
+  const rev=GRAB_REVIEWS[b.id],logo=LOGOS[b.id];
+  const bh=document.getElementById('bh');
+  bh.style.cssText=`background:${b.bg};border-bottom-color:${b.color}30;padding:34px 20px 0`;
+  document.getElementById('bh-logo').innerHTML=logo?`<img src="${logo}" class="bhl" alt="${b.name}"/>`:`<span class="bhe">${b.emoji}</span>`;
+  const cat_el=document.getElementById('bh-cat');cat_el.style.color=b.color;cat_el.textContent=b.category;
+  document.getElementById('bh-name').textContent=b.name;
+  document.getElementById('bh-tag').textContent=b.tagline;
+  document.getElementById('bh-badges').innerHTML=rev?`
+    <div class="bhr"><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span><span style="margin-left:4px">${rev.rating}</span><small style="margin-left:4px">(${rev.count} on Grab)</small></div>
+    <div class="bhg">&#10003; ${rev.tag}</div>`:'';
+  document.getElementById('ba-lbl').style.color=b.color;
+  document.getElementById('ba-lbl').textContent=`About ${b.name}`;
+  document.getElementById('ba-txt').textContent=b.story||b.tagline;
+  const cats=[...new Set(b.menu.map(i=>i.category))];cat=cats[0];
+  const tabs=document.getElementById('ctabs');tabs.innerHTML='';
+  cats.forEach(c=>{
+    const t=document.createElement('button');t.className='ctab';t.textContent=c;
+    t.style.cssText=c===cat?`background:${b.color};color:#fff;border-color:${b.color}`:'background:transparent;color:#374151;border-color:#141b26';
+    t.onclick=()=>{cat=c;renderMenu(b);tabs.querySelectorAll('.ctab').forEach((tb,i)=>tb.style.cssText=cats[i]===c?`background:${b.color};color:#fff;border-color:${b.color}`:'background:transparent;color:#374151;border-color:#141b26')};
+    tabs.appendChild(t);
+  });
+  renderMenu(b);
+}
+
+function renderMenu(b){
+  const items=b.menu.filter(i=>i.category===cat);
+  const ml=document.getElementById('mlist');ml.innerHTML='';
+  items.forEach(item=>{
+    const qty=(cart[item.id]||{}).qty||0;
+    const sig=Math.abs([...item.name].reduce((a,c)=>a+c.charCodeAt(0),0));
+    const imgUrl=`https://source.unsplash.com/200x200/?${kw(item.name)}&sig=${sig}`;
+    const d=document.createElement('div');
+    d.className='mitem'+(qty?' hq':'');d.id='mi-'+item.id;
+    const safeName=item.name.replace(/'/g,"\'").replace(/"/g,'&quot;');
+    d.innerHTML=`
+      <div class="mi-img" style="background:${b.color}14">
+        <span class="mi-emoji">${b.emoji}</span>
+        <img src="${imgUrl}" alt="${item.name}" onerror="this.style.display='none'"/>
+      </div>
+      <div class="mi-body">
+        <div class="mi-nr">
+          <span class="mi-name">${item.name}</span>
+          ${item.bestseller?'<span class="ptag">POPULAR</span>':''}
+        </div>
+        <div class="mi-pr">
+          <span class="mi-price" style="color:${b.color}">${fmt(item.price)}</span>
+          <div class="qrow" id="qr-${item.id}">
+            ${qty>0?`
+              <button class="qbtn" style="background:#141b26" onclick="cq('${b.id}','${item.id}',${item.price},-1,'${safeName}')">&#8722;</button>
+              <span class="qval">${qty}</span>
+              <button class="qbtn" style="background:${b.color}" onclick="cq('${b.id}','${item.id}',${item.price},1,'${safeName}')">&#43;</button>
+            `:`<button class="addbtn" style="background:${b.color}" onclick="cq('${b.id}','${item.id}',${item.price},1,'${safeName}')">Add</button>`}
+          </div>
+        </div>
+      </div>`;
+    ml.appendChild(d);
+  });
+}
+
+function cq(bid,iid,price,delta,name){
+  if(!cart[iid])cart[iid]={brandId:bid,itemId:iid,price,name,qty:0,brandEmoji:brand.emoji,brandName:brand.name,brandColor:brand.color};
+  cart[iid].qty=Math.max(0,cart[iid].qty+delta);
+  if(!cart[iid].qty)delete cart[iid];
+  const qty=(cart[iid]||{}).qty||0;
+  const qr=document.getElementById('qr-'+iid);
+  const safeName=name.replace(/'/g,"\'");
+  if(qr)qr.innerHTML=qty>0?`
+    <button class="qbtn" style="background:#141b26" onclick="cq('${bid}','${iid}',${price},-1,'${safeName}')">&#8722;</button>
+    <span class="qval">${qty}</span>
+    <button class="qbtn" style="background:${brand.color}" onclick="cq('${bid}','${iid}',${price},1,'${safeName}')">&#43;</button>
+  `:`<button class="addbtn" style="background:${brand.color}" onclick="cq('${bid}','${iid}',${price},1,'${safeName}')">Add</button>`;
+  const mi=document.getElementById('mi-'+iid);if(mi)mi.className='mitem'+(qty?' hq':'');
+  ucb();
+}
+
+// Cart
+function renderCart(){
+  const items=Object.values(cart),tot=ct(),cnt=cc();
+  document.getElementById('csub').textContent=cnt?`${cnt} item${cnt>1?'s':''} ready to order`:'Nothing added yet.';
+  const body=document.getElementById('cbody');
+  if(!items.length){body.innerHTML=`<div class="cempty"><div style="font-size:54px;margin-bottom:16px">&#128722;</div><p style="color:#374151;font-size:15px;margin-bottom:24px">Pick something delicious</p><button class="addbtn" style="background:#1A56DB;padding:12px 28px;border-radius:24px;font-size:14px;font-weight:700;color:#fff" onclick="showHome()">Browse Brands</button></div>`;return}
+  const bids=[...new Set(items.map(i=>i.brandId))];
+  let h='';
+  bids.forEach(bid=>{
+    const bi=items.filter(i=>i.brandId===bid);
+    h+=`<div style="margin-bottom:26px"><div class="cbl" style="color:${bi[0].brandColor}">${bi[0].brandEmoji} ${bi[0].brandName}</div>`;
+    bi.forEach(i=>{h+=`<div class="citem">
+      <div><div class="cin">${i.name}</div><div class="cip">${fmt(i.price)} each</div></div>
+      <div style="display:flex;align-items:center;gap:9px">
+        <button class="qbtn" style="background:#0a0d14" onclick="ciq('${i.itemId}',-1)">&#8722;</button>
+        <span style="font-weight:700;font-size:15px;min-width:15px;text-align:center">${i.qty}</span>
+        <button class="qbtn" style="background:${i.brandColor}" onclick="ciq('${i.itemId}',1)">&#43;</button>
+        <span style="font-weight:700;font-size:14px;min-width:54px;text-align:right">${fmt(i.price*i.qty)}</span>
+      </div></div>`});
+    h+='</div>';
+  });
+  const disc=isFirst()?tot*DISC:0,ad=tot-disc,df=ad>=FREE?0:DFEE,final=ad+df;
+  if(tot<MIN)h+=`<div class="minw">&#9888;&#65039; Minimum order is RM${MIN}. Add ${fmt(MIN-tot)} more to proceed.</div>`;
+  h+=`<div class="csummary">
+    <div class="sr"><span>Subtotal</span><span>${fmt(tot)}</span></div>
+    ${disc?`<div class="sr disc"><span>&#127873; First Order 20% Off</span><span>- ${fmt(disc)}</span></div>`:''}
+    <div class="sr ${df===0?'free':''}"><span>Delivery fee</span><span>${df===0?'FREE &#127881;':fmt(df)}</span></div>
+    ${ad<FREE?`<div class="sr hint">Add ${fmt(FREE-ad)} more for free delivery!</div>`:''}
+    <div class="sdiv"></div>
+    <div class="stotal"><span>Total</span><span>${fmt(final)}</span></div>
+    <button class="cobtn" onclick="showCo()" ${tot<MIN?'disabled':''}>
+      ${tot<MIN?`Minimum order RM${MIN}`:'Proceed to Checkout &#8594;'}
+    </button>
+  </div>`;
+  body.innerHTML=h;
+}
+const ciq=(iid,d)=>{if(!cart[iid])return;cart[iid].qty=Math.max(0,cart[iid].qty+d);if(!cart[iid].qty)delete cart[iid];renderCart();ucb()};
+
+// Checkout
+function showCo(){
+  document.getElementById('co-s1').style.display='block';
+  document.getElementById('co-s2').style.display='none';
+  document.getElementById('co-s3').style.display='none';
+  setStep(1);updSum();sv('checkout');
+}
+function setStep(n){
+  [1,2,3].forEach(i=>{
+    const d=document.getElementById('sd'+i),l=document.getElementById('sl'+i);
+    if(i<n){d.style.cssText='background:#22C55E;border:2px solid #22C55E';d.textContent='';d.innerHTML='&#10003;';l&&(l.style.background='#22C55E')}
+    else if(i===n){d.style.cssText='background:#1A56DB;border:2px solid #6366F1';d.textContent=i;l&&(l.style.background='#0a1020')}
+    else{d.style.cssText='background:#0a0d14;border:2px solid #141b26';d.textContent=i;l&&(l.style.background='#0a1020')}
+  });
+  document.querySelectorAll('.slbl').forEach((el,i)=>el.style.color=i+1===n?'#60A5FA':i+1<n?'#22C55E':'#1F2937');
+}
+function updSum(){
+  const tot=ct(),disc=isFirst()?tot*DISC:0,ad=tot-disc,df=ad>=FREE?0:DFEE,final=ad+df;
+  const b=document.getElementById('osum');if(!b)return;
+  let h=`<div style="font-size:9px;letter-spacing:2px;color:#1F2937;text-transform:uppercase;font-weight:700;margin-bottom:11px">Order Summary</div>`;
+  Object.values(cart).slice(0,3).forEach(i=>{h+=`<div style="display:flex;justify-content:space-between;font-size:12px;color:#374151;margin-bottom:6px"><span>${i.name} x${i.qty}</span><span>${fmt(i.price*i.qty)}</span></div>`});
+  if(Object.keys(cart).length>3)h+=`<div style="font-size:11px;color:#1F2937;margin-bottom:5px">...and ${Object.keys(cart).length-3} more items</div>`;
+  h+=`<div style="height:1px;background:#0a1020;margin:10px 0"></div><div style="display:flex;justify-content:space-between;font-weight:700;font-size:16px"><span>Total</span><span style="color:#60A5FA">${fmt(final)}</span></div>`;
+  b.innerHTML=h;
+  document.getElementById('pbtn').textContent=`Place Order - ${fmt(final)}`;
+}
+function goStep2(){
+  const n=document.getElementById('fn').value.trim(),p=document.getElementById('fp').value.trim(),a=document.getElementById('fa').value.trim();
+  if(!n||!p||!a){alert('Please fill in your name, WhatsApp number and address to continue.');return}
+  document.getElementById('co-s1').style.display='none';document.getElementById('co-s2').style.display='block';setStep(2);updSum();
+}
+function selPay(el,v){
+  document.querySelectorAll('.popt').forEach(o=>o.classList.remove('active'));
+  if(v==='cod'){el.classList.add('active');pay=v}
+  else{alert('This payment method is coming soon! Please use Cash on Delivery for now.');document.querySelector('.popt').classList.add('active')}
+}
+function selLog(v){
+  logi=v;
+  document.getElementById('ll').className='lopt'+(v==='lalamove'?' active':'');
+  document.getElementById('lg').className='lopt'+(v==='grabexpress'?' active':'');
+  document.getElementById('ll').innerHTML=v==='lalamove'?'<h4>&#128993; Lalamove</h4><p>Fast &amp; reliable</p><div class="sel">&#10003; Selected</div>':'<h4>&#128993; Lalamove</h4><p>Fast &amp; reliable</p>';
+  document.getElementById('lg').innerHTML=v==='grabexpress'?'<h4>&#128994; GrabExpress</h4><p>Grab network</p><div class="sel">&#10003; Selected</div>':'<h4>&#128994; GrabExpress</h4><p>Grab network</p>';
+}
+
+async function placeOrder(){
+  document.getElementById('co-s2').style.display='none';document.getElementById('co-s3').style.display='block';setStep(3);
+  const tot=ct(),disc=isFirst()?tot*DISC:0,ad=tot-disc,df=ad>=FREE?0:DFEE,final=ad+df;
+  markOrdered();
+  const ps=document.getElementById('promo-sec');if(ps)ps.style.display='none';
+  const L=document.getElementById('plog');
+  const add=(msg,done=false)=>{const d=document.createElement('div');d.className='pl '+(done?'done':'active');d.innerHTML=(done?'':'<div class="spin"></div>')+msg;L.appendChild(d);setTimeout(()=>d.className='pl done',2500)};
+  const w=ms=>new Promise(r=>setTimeout(r,ms));
+  add('&#128205; Locating your delivery address...');await w(950);
+  const la=3.139+(Math.random()-.5)*.12,ln=101.687+(Math.random()-.5)*.12;
+  const {k:kitchen,d:dist}=near(la,ln);
+  add(`&#10003; Assigned: ${kitchen.name} (${dist.toFixed(1)} km away)`,true);await w(550);
+  add('&#128231; Notifying kitchen & sending confirmation...');await w(750);
+  add('&#10003; Kitchen notified - owner copy sent',true);await w(350);
+  add('&#128241; Sending WhatsApp update...');await w(650);
+  add('&#10003; WhatsApp confirmation sent!',true);await w(400);
+  const tid=(logi==='lalamove'?'LL':'GX')+'-'+Math.random().toString(36).substring(2,8).toUpperCase();
+  const eta=Math.floor(22+Math.random()*24);
+  add(`&#128666; Booking ${logi==='lalamove'?'Lalamove':'GrabExpress'} rider...`);await w(1300);
+  add(`&#10003; Rider confirmed! Tracking: ${tid}`,true);await w(400);
+  add(`&#8987; Estimated delivery: ~${eta} mins`,true);await w(700);
+  order={id:genId(),kitchen,dist:dist.toFixed(1),tracking:tid,eta,final,phone:document.getElementById('fp').value};
+  stg=0;waMsgs=[STAGES[0].msg(order.id)];cart={};ucb();
+  tmrs.forEach(clearTimeout);tmrs=[];
+  [9000,20000,33000,48000].forEach((delay,i)=>tmrs.push(setTimeout(()=>{stg=i+1;waMsgs.push(STAGES[i+1].msg(order.id));if(document.getElementById('v-tracking').classList.contains('active'))renderTracking()},delay)));
+  await w(600);sv('tracking');renderTracking();
+}
+
+// Tracking
+function renderTracking(){
+  const r=order;
+  const sh=STAGES.map((s,i)=>`
+    <div class="ps">
+      <div class="pdw">
+        <div class="pd" style="background:${i<=stg?'#1A56DB':'#0a0d14'};border-color:${i<=stg?'#6366F1':'#141b26'}">${i<stg?'&#10003;':i===stg?'&#9679;':''}</div>
+        ${i<STAGES.length-1?`<div class="pln" style="background:${i<stg?'#1A56DB':'#141b26'}"></div>`:''}
+      </div>
+      <div class="psc">
+        <h5 style="font-weight:${i<=stg?700:400};color:${i<=stg?'#E5E7EB':'#1F2937'}">${s.label}</h5>
+        ${i===stg?'<div class="ipr">In progress...</div>':''}
+      </div>
+    </div>`).join('');
+  const wh=waMsgs.map(m=>`<div class="wamsg"><div class="waav">T</div><div class="wabub"><div class="wabn">Tassто Delivery</div><div class="wabt">${m}</div></div></div>`).join('');
+  document.getElementById('trc').innerHTML=`
+    <div class="trsuc">
+      <div class="trcirc">&#10003;</div>
+      <h2 style="font-family:'Playfair Display',serif;font-weight:900;font-size:30px;margin-bottom:7px">Order Confirmed!</h2>
+      <p style="color:#374151;font-size:13px">Order <span style="color:#60A5FA;font-weight:700">${r.id}</span></p>
+    </div>
+    <div class="trcard" style="background:#020a05;border-color:#0a2010">
+      <span class="trlbl" style="color:#22C55E">&#128205; Assigned Kitchen</span>
+      <h4>${r.kitchen.name}</h4><p>${r.kitchen.address}</p>
+      <small style="color:#22C55E">${r.dist} km from you - auto-selected from 10 kitchens</small>
+    </div>
+    <div class="trcard" style="background:#02040f;border-color:#0a0f28">
+      <span class="trlbl" style="color:#60A5FA">&#128666; Logistics</span>
+      <h4>${logi==='lalamove'?'Lalamove':'GrabExpress'}</h4>
+      <p>Tracking: <span style="color:#60A5FA;font-weight:700">${r.tracking}</span></p>
+      <small style="color:#4D8EFF">~${r.eta} mins estimated arrival</small>
+    </div>
+    <div class="pbox">
+      <div style="font-size:9px;letter-spacing:2px;color:#1F2937;text-transform:uppercase;font-weight:700;margin-bottom:20px">Order Progress</div>
+      ${sh}
+    </div>
+    <div class="wafeed">
+      <div class="walbl">&#128172; WhatsApp Live Updates</div>
+      ${wh}
+      ${stg<STAGES.length-1?'<div class="wamore">More updates coming as your order progresses...</div>':''}
+    </div>
+    <button class="backbtn" onclick="showHome()">&#8592; Back to Home</button>`;
+}
+
+// INIT
+initP();
+renderGrid(BRANDS);
+if(!isFirst())document.getElementById('promo-sec').style.display='none';
+
+</script>
+</body>
+</html>
